@@ -17,6 +17,10 @@
 <link rel="preload" href="lib/shrikhand-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="lib/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Unbounded";font-style:normal;font-weight:200 900;font-display:swap;src:url(lib/unbounded-latin.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF}
+@font-face{font-family:"Unbounded";font-style:normal;font-weight:200 900;font-display:swap;src:url(lib/unbounded-latin-ext.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Sora";font-style:normal;font-weight:100 800;font-display:swap;src:url(lib/sora-latin.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF}
+@font-face{font-family:"Sora";font-style:normal;font-weight:100 800;font-display:swap;src:url(lib/sora-latin-ext.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Shrikhand;font-style:normal;font-weight:400;font-display:swap;src:url(lib/shrikhand-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Shrikhand;font-style:normal;font-weight:400;font-display:swap;src:url(lib/shrikhand-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"DM Sans";font-style:normal;font-weight:100 1000;font-display:swap;src:url(lib/dmsans-latin.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -942,6 +946,77 @@ body.typing .dock{opacity:0;translate:0 30px;pointer-events:none}
 :root[data-style=y2k] .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='260'%3E%3Cg fill='%23fff' stroke='%23231436' stroke-width='1.4'%3E%3Cpath d='M40 40l3 9 9 3-9 3-3 9-3-9-9-3 9-3z'/%3E%3Cpath d='M300 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3Cpath d='M210 210l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z'/%3E%3C/g%3E%3C/svg%3E") no-repeat;background-size:360px 260px;animation:y2ktw 2.4s ease-in-out infinite alternate}
 @keyframes y2ktw{to{opacity:.35}}
 :root.calm[data-style=y2k] .hero::after{animation:none}
+/* ===== 2.9: caratteri del tema Y2K (generati dalle regole esistenti) ===== */
+:root[data-style=y2k] body{font-family:"Sora",system-ui,sans-serif}
+:root[data-style=y2k] h1,:root[data-style=y2k] h2,:root[data-style=y2k] h3{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .count b{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .up b{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .big{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .ring b{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .fc b{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] pre.tpl{font-family:"Sora",system-ui,sans-serif}
+:root[data-style=y2k] .pc b{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .num b{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .wk h4{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .fact b{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .pdf{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .sp-t{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .ogrid b{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .tcell b{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .exr b.n{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .leaflet-popup-content{font-family:"Sora",system-ui,sans-serif}
+:root[data-style=y2k] .wrclock{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .pinlock b{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .phdone summary b{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .qamt input{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .qamt span{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .itop>b{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] h3{font-family:"Sora",system-ui,sans-serif}
+:root[data-style=y2k] .phdone summary b,:root[data-style=y2k] .wk h4{font-family:"Sora",system-ui,sans-serif}
+:root[data-style=y2k] .big,:root[data-style=y2k] .tcell b,:root[data-style=y2k] .num b,:root[data-style=y2k] .wrclock,:root[data-style=y2k] .itop>b,:root[data-style=y2k] .ring b,:root[data-style=y2k] .up b,:root[data-style=y2k] .exr b.n,:root[data-style=y2k] .qamt input,:root[data-style=y2k] .qamt span,:root[data-style=y2k] .count b,:root[data-style=y2k] .fact b,:root[data-style=y2k] .btn,:root[data-style=y2k] .chip,:root[data-style=y2k] .cnt,:root[data-style=y2k] .mcol em{font-family:"Unbounded",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em}
+:root[data-style=y2k] .tb-w b{font-family:"Unbounded",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em}
+:root[data-style=y2k] .tb-s b{font-family:"Unbounded",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em}
+:root[data-style=y2k] .dock nav a{font-family:"Unbounded",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em}
+:root[data-style=y2k] .shrow .it b{font-family:"Unbounded",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em}
+:root[data-style=y2k] .shrow .q{font-family:"Unbounded",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em}
+:root[data-style=y2k] .sst{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .bigi b{font-family:"Unbounded",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em}
+:root[data-style=y2k] .wd b{font-family:"Unbounded",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em}
+:root[data-style=y2k] .fest .dd b{font-family:"Unbounded",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em}
+:root[data-style=y2k] .stslide .big{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .stslide h2{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em}
+:root[data-style=y2k] .tmt b{font-family:"Unbounded",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em}
+:root[data-style=y2k] .tmrow b,:root[data-style=y2k] .mrow b{font-family:"Unbounded",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em}
+:root[data-style=y2k] .streak .sk1 b{font-family:"Unbounded",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em}
+:root[data-style=y2k] .pgh b{font-family:"Unbounded",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em}
+:root[data-style=y2k] #hello{font-size:clamp(30px,8.4vw,60px);line-height:1.02}
+:root[data-style=y2k] .hero.compact #hello{font-size:clamp(22px,6vw,32px)}
+:root[data-style=y2k] .vh h2,:root[data-style=y2k] .view>h2{letter-spacing:-.04em}
+:root[data-style=y2k] .count b{font-size:clamp(30px,6vw,54px)}
+:root[data-style=y2k] .btn,:root[data-style=y2k] .chip{letter-spacing:-.01em}
+:root[data-style=y2k] .dock nav a{font-size:12.5px!important}
+:root[data-style=y2k] h2{text-shadow:2px 2px 0 var(--pink)!important;letter-spacing:-.015em!important;word-spacing:.08em}
+:root[data-style=y2k] #hello{text-shadow:2px 2px 0 var(--pink),4px 4px 0 var(--orange)!important;letter-spacing:-.02em!important}
+:root[data-style=y2k] .hero.compact #hello{text-shadow:2px 2px 0 var(--pink)!important}
+#morph{position:fixed;inset:0;z-index:300;display:grid;place-items:center;opacity:0;transition:opacity .25s;pointer-events:none}
+#morph.on{opacity:1;pointer-events:auto}
+#morph.y2k{background:linear-gradient(120deg,#ffd1f0,#c9f4ff 30%,#e3d6ff 60%,#e9ffc2);background-size:300% 300%;animation:mo1 1.6s linear infinite;color:#231436}
+#morph.y2k::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(60,30,110,.16) 1px,transparent 1.5px);background-size:14px 14px}
+@keyframes mo1{to{background-position:100% 100%}}
+#morph.s70{background:radial-gradient(circle at 50% 110%,#ffc21a 0 22%,#ff7a1a 22% 38%,#ff4f9a 38% 54%,#46d394 54% 70%,#fff3d1 70%);color:#22140a}
+.mo-in{position:relative;text-align:center;padding:24px;max-width:320px}
+.mo-ic{width:120px;height:120px;margin:0 auto 14px;animation:spin 1.6s linear infinite}
+.mo-ic svg{width:100%;height:100%;overflow:visible}
+.mo-t{display:block;font-size:24px;line-height:1.15;margin-bottom:14px}
+#morph.y2k .mo-t{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em}
+#morph.s70 .mo-t{font-family:Shrikhand,serif;font-weight:400;font-size:30px}
+.mo-bar{display:flex;gap:4px;padding:4px;border:3px solid currentColor;border-radius:12px;width:220px;margin:0 auto}
+.mo-bar i{flex:1;height:16px;border-radius:4px;background:currentColor;opacity:.12;transition:opacity .1s}
+.mo-bar i.f{opacity:1}
+#morph.y2k .mo-bar i.f{background:linear-gradient(180deg,#ff6fc8,#b59bff)}
+#morph.s70 .mo-bar i.f:nth-child(4n+1){background:#ff4f9a}#morph.s70 .mo-bar i.f:nth-child(4n+2){background:#ff7a1a}#morph.s70 .mo-bar i.f:nth-child(4n+3){background:#ffc21a}#morph.s70 .mo-bar i.f:nth-child(4n){background:#46d394}
+.mo-s{display:block;margin-top:10px;font-weight:800;font-size:14px}
+#morph.y2k .mo-s{font-family:"Sora",system-ui,sans-serif}
 .empty{border:2px dashed var(--edge);border-radius:18px;padding:18px;text-align:center;color:var(--mute);margin:12px 0 0}
 .note{color:var(--mute);font-size:14px;margin:18px 0 0}
 #lb{position:fixed;inset:0;background:rgba(10,6,2,.88);display:none;place-items:center;z-index:30;padding:20px;border:0;width:100%;cursor:zoom-out}
@@ -1356,6 +1431,7 @@ Matteo De Vincenti</pre>
 </div>
 <div id="shopShow" hidden role="dialog" aria-modal="true" aria-label="Lista della spesa in lituano"><div class="ssw"><div class="ph-h"><b class="sst">Pirkinių sąrašas</b><button class="x" type="button" id="shopShowX" aria-label="Chiudi">×</button></div><p class="ssub">Tocca una voce quando l'hai presa.</p><div id="shopBig"></div></div></div>
 <div id="story" hidden role="dialog" aria-modal="true" aria-label="Il tuo Erasmus in una storia"><div class="stbars" id="stBars"></div><button class="x stx" type="button" id="storyX" aria-label="Chiudi">×</button><div class="stslide" id="stSlide"></div><div class="stnav"><button type="button" id="stPrev" aria-label="Indietro"></button><button type="button" id="stNext" aria-label="Avanti"></button></div></div>
+<div id="morph" aria-hidden="true"><div class="mo-in"><div class="mo-ic" id="moIc"></div><b class="mo-t" id="moT"></b><div class="mo-bar" id="moBar"></div><small class="mo-s" id="moS"></small></div></div>
 <div id="toast" role="status"><span id="tmsg"></span><button type="button" id="tundo">Annulla</button></div>
 
 <div class="dock">

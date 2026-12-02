@@ -23,7 +23,7 @@ const ENG=[
 ];
 const HOUSE='Miniappartamento: contratto, caparra e consegna delle chiavi';
 const BAGT=[['valigia','Giaccone imbottito per temperature sotto zero','',0],['valigia','Berretto, sciarpa e guanti','',0],['valigia','Scarponcini impermeabili con suola antiscivolo','',0],['valigia','Intimo termico e calze di lana','',0],['valigia','Adattatore per prese tipo F (le spine italiane grandi non entrano)','',0],['valigia','Crema idratante e burrocacao','',0],['valigia','Documenti e Learning Agreement nel bagaglio a mano','',0],['valigia','Pesare la valigia prima di partire','2027-01-31',0]];
-const VER='2.8.0';
+const VER='2.9.0';
 const SETD=()=>({name:'Matteo',uni:'European Humanities University',goal:30,theme:'auto',text:'n',motion:true,intro:true,start:'oggi',leads:[3,1,0],en:true,lt:true,onb:false,pin:null,push:false,cal:null,style:'flower',sound:true,bday:''});
 const mkTask=([ph,t,due,d])=>({id:uid(),ph,t,due,done:!!d});
 const DEF=()=>{
@@ -858,7 +858,22 @@ document.addEventListener('touchend',()=>{if(!tg)return;const g=tg;tg=null;
  const j=g.dx<0?i+1:i-1;if(j<0||j>=NAVV.length)return;swDir=g.dx<0?1:-1;location.hash='#'+NAVV[j]},{passive:true});
 document.addEventListener('touchcancel',()=>{if(tg&&tg.row){tg.row.classList.remove('swiping');tg.row.style.transform=''}tg=null},{passive:true});
 function swipeHint(){if(!coarse)return;try{if(localStorage.getItem('labas-swhint'))return;localStorage.setItem('labas-swhint','1')}catch(e){return}setTimeout(()=>toast('Suggerimento: scorri una riga verso sinistra per eliminarla, e lo schermo di lato per cambiare sezione'),4000)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-stylev]');if(!b)return;S.set.style=b.dataset.stylev;save();settingsUI();petals();petalProg();setTimeout(()=>{themeMeta();flowers();if(MAP)mapMarkers()},50);const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,12)});
+function styleApply(v){S.set.style=v;save();settingsUI();petals();petalProg();setTimeout(()=>{themeMeta();flowers();if(MAP)mapMarkers()},50)}
+let morphing=false;
+async function morphTo(v){if(morphing)return;morphing=true;const toY=v==='y2k',m=$('#morph'),fast=calm();
+ m.className=toY?'y2k':'s70';$('#moT').textContent=toY?'Benvenuto nel 2000':"Ritorno agli anni '70";
+ $('#moIc').innerHTML=toY?'<svg viewBox="-50 -50 100 100"><defs><linearGradient id="mog" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6fc8"/><stop offset=".5" stop-color="#5ccfff"/><stop offset="1" stop-color="#d7ff5a"/></linearGradient></defs>'+[0,90,180,270].map(r=>`<path d="M0-48C3-20 8-10 20-4C8 2 3 12 0 40C-3 12-8 2-20-4C-8-10-3-20 0-48Z" fill="url(#mog)" stroke="#231436" stroke-width="3" transform="rotate(${r}) scale(.9)"/>`).join('')+'<circle r="12" fill="#fff" stroke="#231436" stroke-width="3"/></svg>'
+  :'<svg viewBox="-50 -50 100 100">'+Array.from({length:12},(_,i)=>`<ellipse cx="0" cy="-28" rx="10" ry="20" fill="${i%2?'#ff7a1a':'#ff4f9a'}" stroke="#22140a" stroke-width="3" transform="rotate(${i*30})"/>`).join('')+'<circle r="17" fill="#ffc21a" stroke="#22140a" stroke-width="3"/></svg>';
+ const N=12;$('#moBar').innerHTML='<i></i>'.repeat(N);const S2=toY?['Cambio i caratteri…','Lucido il cromo…','Accendo le stelline…']:['Ripianto i fiori…','Rimetto i caratteri di sempre…','Accendo la lava…'];
+ m.setAttribute('aria-hidden','false');m.classList.add('on');try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
+ const dur=fast?500:1700,t0=performance.now(),bars=[...$('#moBar').children];let applied=false;
+ const fontP=(toY?Promise.all([document.fonts.load('800 20px Unbounded'),document.fonts.load('600 20px Unbounded'),document.fonts.load('400 16px Sora'),document.fonts.load('700 16px Sora')]):Promise.all([document.fonts.load('20px Shrikhand'),document.fonts.load('700 20px Corben')])).catch(()=>{});
+ await new Promise(res=>{const step=()=>{const p=Math.min(1,(performance.now()-t0)/dur);bars.forEach((b,i)=>b.classList.toggle('f',i<Math.round(p*N)));$('#moS').textContent=S2[Math.min(S2.length-1,Math.floor(p*S2.length))];
+  if(!applied&&p>=.45){applied=true;styleApply(v)}if(p<1)requestAnimationFrame(step);else res()};requestAnimationFrame(step)});
+ await fontP;sfx(toY?'chime':'fanfare');m.classList.remove('on');setTimeout(()=>{m.setAttribute('aria-hidden','true');morphing=false;burst(innerWidth/2,innerHeight/2,toY?18:22)},260)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-stylev]');if(!b)return;const v=b.dataset.stylev,cur=document.documentElement.dataset.style,next=v==='auto'?null:v;
+ if(next&&(next==='y2k')!==(cur==='y2k')){morphTo(v);return}
+ styleApply(v);if((document.documentElement.dataset.style==='y2k')!==(cur==='y2k')){morphing=false}const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,12)});
 /* ===== 2.0: testata che segue meteo e ora di Vilnius ===== */
 let skyKey='';
 function heroSky(){const hero=$('#hero');if(!hero)return;let w=null;try{w=(JSON.parse(localStorage.getItem('labas-wx'))||{}).w}catch(e){}
