@@ -838,6 +838,90 @@ body{padding-bottom:0!important}
 #scroller{position:fixed;inset:0;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .dock{transition:opacity .2s,translate .2s}
 body.typing .dock{opacity:0;translate:0 30px;pointer-events:none}
+/* ===== 2.7 ===== */
+.tmbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:6px}
+.tmdz{position:relative;width:150px;height:150px}
+.tmdz svg{width:100%;height:100%;overflow:visible;transition:transform .6s}
+.tmdz.run svg{animation:spin 60s linear infinite}
+.tmt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.tmt b{font-family:Corben,serif;font-size:19px;line-height:1;color:#22140a}
+.tmt small{font-weight:800;font-size:11px;color:#22140a;text-transform:uppercase;letter-spacing:.04em}
+.tmctl select{width:100%;margin:4px 0 10px}
+.tmctl .btns{display:flex;gap:8px;flex-wrap:wrap}
+.tmnote{font-size:12.5px;margin-top:8px}
+.tmrow,.mrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0}
+.tmrow span{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tmrow b,.mrow b{font-family:Corben,serif;font-size:14px;white-space:nowrap}
+@media(max-width:380px){.tmbox{grid-template-columns:1fr;justify-items:center}.tmctl{width:100%}}
+.streak{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 12px}
+.streak .sk1{display:inline-flex;align-items:center;gap:6px;font-weight:800}
+.streak .sk1 svg{width:26px;height:26px}
+.streak .sk1 b{font-family:Corben,serif;font-size:22px;color:var(--acc)}
+.streak .sk2{font-weight:700;color:var(--mute);font-size:14px}
+.streak .skbar{flex:1 1 100%;height:10px}
+.streak .skg{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mute);margin-left:auto}
+.streak .skg select{min-height:34px;padding:2px 8px;font-size:14px}
+.rcp{width:40px;height:40px;border-radius:12px;border:2px dashed var(--edge);background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer;padding:0;overflow:hidden}
+.rcp svg{width:20px;height:20px}
+.rcp.has{border:2px solid var(--ink);padding:0}
+.rcp.has img{width:100%;height:100%;object-fit:cover}
+.lrow{grid-template-columns:3.4em minmax(0,1fr) auto 40px 44px!important}
+.pg{padding:12px 0;border-bottom:1px dashed var(--line)}.pg:last-child{border-bottom:0}
+.pgh{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center}
+.pgh b{font-family:Corben,serif;font-size:17px}
+.pgh span{font-weight:700;font-size:14px;color:var(--mute);white-space:nowrap}
+.pgbar{height:14px;margin:8px 0 4px}
+.pgadd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.pgadd input{width:90px;min-height:40px}
+.chipb{font:inherit;font-weight:800;font-size:14px;border:2px solid var(--ink);border-radius:999px;background:var(--sec);color:#22140a;padding:6px 12px;cursor:pointer}
+.wkpg{margin-top:10px;font-size:14px;padding:6px 12px;min-height:38px}
+.moods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;align-items:start}
+.moods .lbl{grid-column:1/-1;margin:0}
+.mood{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:2px solid transparent;border-radius:16px;padding:4px 4px 2px;cursor:pointer;color:var(--ink);font:inherit;transition:transform .2s,border-color .2s}
+.mood svg{width:34px;height:34px;overflow:visible}
+.mood small{font-size:10.5px;font-weight:800;white-space:nowrap}
+.mood.on{border-color:var(--ink);background:var(--soft);transform:translateY(-2px)}
+.mood:active{transform:scale(.92)}
+.entry .mstk{display:inline-block;width:30px;height:30px;vertical-align:-8px;margin-right:6px}
+.eh .mstk svg,.mf svg{width:100%;height:100%;overflow:visible}
+.mrow{grid-template-columns:30px 6.5em minmax(0,1fr) auto}
+.mf{width:30px;height:30px;display:block}
+.ml{font-weight:700}
+#moodSum:empty{display:none}
+#moodSum{margin:4px 0 12px;padding:10px 12px;border-radius:16px;background:var(--soft)}
+.stkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:8px}
+.stkb{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:4px;cursor:pointer;color:var(--ink);font:inherit;text-align:center}
+.stkb svg{width:78px;height:78px;overflow:visible;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.stkb.on svg{filter:drop-shadow(3px 3px 0 var(--sh));transform:rotate(-6deg)}
+.stkb.on:nth-child(2n) svg{transform:rotate(5deg)}
+.stkb.just svg{animation:bloom .6s cubic-bezier(.3,1.6,.5,1)}
+.stkb b{font-size:13px;font-weight:800;line-height:1.2}
+.stkb small{font-size:11.5px;color:var(--mute);line-height:1.25}
+.stkb:not(.on) b{color:var(--mute)}
+.hdeco{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.hdeco .bal{position:absolute;left:var(--x);bottom:-70px;width:34px;height:68px;animation:balup var(--d) linear var(--dl) infinite}
+.hdeco .bal svg{width:100%;height:100%;animation:sway 2.6s ease-in-out infinite alternate}
+@keyframes balup{to{transform:translateY(calc(-1 * var(--hh,360px) - 80px))}}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.hdeco .cft{position:absolute;top:-12px;left:var(--x);width:8px;height:12px;border:1.5px solid #22140a;border-radius:2px;animation:cft var(--d) linear var(--dl) infinite}
+@keyframes cft{from{transform:translateY(0) rotate(var(--r))}to{transform:translateY(calc(var(--hh,360px) + 30px)) rotate(calc(var(--r) + 540deg))}}
+.hdeco .fire{position:absolute;left:52%;bottom:30px;width:70px;height:78px}
+.hero.compact .hdeco .fire{bottom:14px;width:44px;height:50px;left:auto;right:150px}
+.hdeco .fire svg{width:100%;height:100%;overflow:visible}
+.hdeco .fl1{transform-origin:40px 80px;animation:flick .5s ease-in-out infinite alternate}
+.hdeco .fl2{transform-origin:40px 80px;animation:flick .35s ease-in-out infinite alternate-reverse}
+@keyframes flick{from{transform:scale(1,1) skewX(-3deg)}to{transform:scale(.94,1.08) skewX(4deg)}}
+.hdeco .spark{position:absolute;left:calc(52% + 35px);bottom:90px;width:5px;height:5px;border-radius:50%;background:var(--yel);box-shadow:0 0 6px var(--orange);animation:spark var(--d) ease-out var(--dl) infinite}
+@keyframes spark{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--x),-90px);opacity:0}}
+.hdeco .trs{position:absolute;left:0;right:0;top:0;display:block}
+.hdeco .trs i{display:block;height:9px;border-bottom:1.5px solid rgba(34,20,10,.35)}
+.hdeco .lights{position:absolute;left:0;top:calc(env(safe-area-inset-top,0px) + 2px);width:100%;height:40px;overflow:visible}
+.hdeco .bulb{animation:blink 1.6s ease-in-out var(--dl) infinite}
+@keyframes blink{50%{opacity:.35}}
+.hdeco .fw{position:absolute;left:var(--x);top:var(--y);width:0;height:0}
+.hdeco .fw i{position:absolute;left:0;top:0;width:4px;height:16px;border-radius:4px;background:var(--c);transform-origin:2px 0;transform:rotate(var(--a)) translateY(6px) scaleY(.2);opacity:0;animation:fw 2.4s ease-out var(--dl) infinite}
+@keyframes fw{0%{opacity:0;transform:rotate(var(--a)) translateY(2px) scaleY(.2)}15%{opacity:1}60%{opacity:1;transform:rotate(var(--a)) translateY(26px) scaleY(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(34px) scaleY(.4)}}
+:root.calm .hdeco *{animation:none!important}
 .empty{border:2px dashed var(--edge);border-radius:18px;padding:18px;text-align:center;color:var(--mute);margin:12px 0 0}
 .note{color:var(--mute);font-size:14px;margin:18px 0 0}
 #lb{position:fixed;inset:0;background:rgba(10,6,2,.88);display:none;place-items:center;z-index:30;padding:20px;border:0;width:100%;cursor:zoom-out}
@@ -878,7 +962,7 @@ nav svg{width:22px;height:22px}
 <div id="scroller">
 <header class="hero" id="hero">
   <svg id="bgfl" aria-hidden="true"></svg>
-  <div class="sky" aria-hidden="true"></div><div class="wxfx" id="wxfx" aria-hidden="true"></div>
+  <div class="sky" aria-hidden="true"></div><div class="wxfx" id="wxfx" aria-hidden="true"></div><div class="hdeco" id="hdeco" aria-hidden="true"></div>
   <div class="lava" aria-hidden="true"><i style="--s:74px;--l:6%;--c:var(--pink);--t:19s;--dl:-3s"></i><i style="--s:112px;--l:38%;--c:var(--orange);--t:24s;--dl:-11s"></i><i style="--s:56px;--l:74%;--c:var(--mint);--t:17s;--dl:-6s"></i><i style="--s:88px;--l:58%;--c:var(--pink);--t:27s;--dl:-18s"></i><i style="--s:62px;--l:22%;--c:var(--yel);--t:21s;--dl:-14s"></i></div>
   <div class="wrap hgrid">
     <div class="htxt">
@@ -947,7 +1031,7 @@ nav svg{width:22px;height:22px}
       <div class="card">
         <h3>Registra una spesa</h3>
         <form class="addrow" id="lform"><input id="l-d" type="date" aria-label="Data"><select id="l-c" aria-label="Categoria"></select><input id="l-n" placeholder="Descrizione" aria-label="Descrizione"><input id="l-v" class="n" type="number" min="0" step="0.01" inputmode="decimal" placeholder="€" aria-label="Importo"><button class="btn">Registra</button></form>
-        <div id="logRows" style="margin-top:10px"></div>
+        <input type="file" id="rcpFile" accept="image/*" hidden><div id="logRows" style="margin-top:10px"></div>
       </div>
     </div>
     <section class="card mt" id="shopCard">
@@ -956,6 +1040,10 @@ nav svg{width:22px;height:22px}
       <form class="addrow" id="shopForm"><input id="sh-n" placeholder="Cosa ti serve? Es. 2 latte" aria-label="Cosa comprare" autocomplete="off" enterkeyhint="done"><button class="btn">Aggiungi</button></form>
       <div id="shopRows"></div>
       <div class="shopact" id="shopAct"></div>
+    </section>
+    <section class="card mt" id="piggyCard"><h3>Salvadanaio</h3><p class="sub">Metti da parte per un weekend fuori o per qualcosa che ti va: ti dico quanto risparmiare ogni mese.</p>
+      <form class="addrow" id="pgForm"><input id="pg-n" list="pgList" placeholder="Per cosa? Es. Riga" aria-label="Obiettivo" autocomplete="off"><input id="pg-v" class="n" type="number" min="1" step="1" inputmode="decimal" placeholder="Euro" aria-label="Cifra"><input id="pg-d" type="month" aria-label="Entro il mese"><button class="btn">Aggiungi</button><datalist id="pgList"><option value="Trakai"><option value="Kernavė"><option value="Kaunas"><option value="Riga"><option value="Tallinn"><option value="Nida"></datalist></form>
+      <div id="pgRows"></div>
     </section>
     <div class="grid2 mt">
       <div class="card">
@@ -999,6 +1087,12 @@ nav svg{width:22px;height:22px}
     <div class="vh mt"><div><h2>Orario</h2><p class="sub">La tua settimana all'EHU.</p></div></div>
     <div class="week" id="week"></div>
     <section class="card mt" id="attCard"><div class="ph-h"><h3>Presenze</h3><span class="pill" id="attPct"></span></div><p class="sub">Segna se eri a lezione: tengo il conto delle assenze di ogni corso. Il limite lo trovi nel syllabus o lo chiedi al docente.</p><div id="attTodo"></div><div id="attSum"></div></section>
+    <section class="card mt" id="timerCard"><div class="ph-h"><h3>Timer di studio</h3><span class="pill" id="tmWeek" hidden></span></div>
+      <p class="sub">25 minuti di studio e 5 di pausa: la margherita si apre mentre studi. Le sessioni finite si contano per corso.</p>
+      <div class="tmbox"><div class="tmdz" id="tmDz"><svg viewBox="-60 -60 120 120" id="tmSvg" aria-hidden="true"></svg><div class="tmt"><b id="tmTime" aria-live="off">25:00</b><small id="tmPh">Pronto</small></div></div>
+      <div class="tmctl"><label class="lbl" for="tm-c">Cosa studi</label><select id="tm-c"></select><div class="btns"><button class="btn" type="button" id="tmGo">Avvia</button><button class="btn alt" type="button" id="tmStop" hidden>Ferma</button></div><p class="sub tmnote">Se chiudi l'app il tempo continua: la sessione si conta quando torni.</p></div></div>
+      <div id="tmStats"></div>
+    </section>
     <form class="card mt" id="sform">
       <h3>Aggiungi una lezione</h3>
       <div class="sgrid">
@@ -1016,6 +1110,7 @@ nav svg{width:22px;height:22px}
   <section class="view" id="v-inglese">
     <div class="vh"><div><h2>Ripasso</h2><p class="sub" id="learnTxt"></p></div></div>
     <section class="card hi flash">
+      <div class="streak" id="streak"></div>
       <button class="fc" type="button" id="fc"></button>
       <div class="fnav"><span class="cnt" id="fcCount"></span><span class="btns" style="margin:0"><button class="btn alt" type="button" id="fcAgain">Ancora</button><button class="btn" type="button" id="fcKnow">La so</button></span></div>
     </section>
@@ -1056,9 +1151,10 @@ Matteo De Vincenti</pre>
   </section>
 
   <section class="view" id="v-vilnius">
-    <div class="scroll setnav sticky" aria-label="Parti di Vilnius"><a href="#vn-num" data-jump="vn-num">Numeri</a><a href="#vn-casa" data-jump="vn-casa">Casa</a><a href="#vn-near" data-jump="vn-near">Attorno</a><a href="#vn-map" data-jump="vn-map">Mappa</a><a href="#vn-diario" data-jump="vn-diario">Diario</a><a href="#vn-posti" data-jump="vn-posti">Posti</a><a href="#vn-parole" data-jump="vn-parole">Parole</a><a href="#vn-weekend" data-jump="vn-weekend">Weekend</a><a href="#vn-feste" data-jump="vn-feste">Feste</a><a href="#vn-info" data-jump="vn-info">Da sapere</a></div>
+    <div class="scroll setnav sticky" aria-label="Parti di Vilnius"><a href="#vn-num" data-jump="vn-num">Numeri</a><a href="#vn-adesivi" data-jump="vn-adesivi">Adesivi</a><a href="#vn-casa" data-jump="vn-casa">Casa</a><a href="#vn-near" data-jump="vn-near">Attorno</a><a href="#vn-map" data-jump="vn-map">Mappa</a><a href="#vn-diario" data-jump="vn-diario">Diario</a><a href="#vn-posti" data-jump="vn-posti">Posti</a><a href="#vn-parole" data-jump="vn-parole">Parole</a><a href="#vn-weekend" data-jump="vn-weekend">Weekend</a><a href="#vn-feste" data-jump="vn-feste">Feste</a><a href="#vn-info" data-jump="vn-info">Da sapere</a></div>
     <div class="vh anc" id="vn-num"><div><h2>Il tuo Erasmus in numeri</h2></div><span class="numbtns"><button class="btn" type="button" id="storyBtn">Guarda la storia</button><button class="btn alt" type="button" id="copyNums">Copia riepilogo</button></span></div>
     <div class="card"><div class="nums" id="nums" style="margin-top:0"></div></div>
+    <section class="card mt anc" id="vn-adesivi"><div class="ph-h"><h3>Adesivi</h3><span class="pill" id="stkCount"></span></div><p class="sub">Si sbloccano da soli ai traguardi dell'Erasmus. Tocca quelli grigi per sapere come averli.</p><div class="stkgrid" id="stkGrid"></div></section>
     <div class="grid2 mt">
       <section class="card anc" id="vn-casa"><h3>Casa e spostamenti</h3><div id="homeBox"></div><p class="lbl">Andare a lezione</p><div id="commute"></div></section>
       <section class="card anc" id="vn-near"><h3>Attorno a casa</h3><div id="near"></div></section>
@@ -1075,11 +1171,13 @@ Matteo De Vincenti</pre>
           <input id="d-d" type="date" aria-label="Data">
           <input id="d-p" list="plist" placeholder="Dove eri?" aria-label="Luogo">
           <textarea id="d-t" placeholder="Com'è andata oggi?" aria-label="Testo"></textarea>
+          <div class="moods full" id="dMood" role="group" aria-label="Com'eri?"></div>
           <label class="file full" for="d-f">Foto <input id="d-f" type="file" accept="image/*"></label>
           <button class="btn alt full" type="button" id="geoBtn">Aggiungi la mia posizione</button>
           <button class="btn full">Salva nel diario</button>
           <datalist id="plist"></datalist>
         </form>
+        <div id="moodSum"></div>
         <div id="diary"></div>
       </section>
       <section class="card anc" id="vn-posti">
@@ -1121,6 +1219,7 @@ Matteo De Vincenti</pre>
         <label class="srow" for="set-uni"><span>Università ospitante</span><input id="set-uni" data-set="uni"></label>
         <label class="srow" for="dep2"><span>Partenza</span><input type="date" id="dep2" data-date="dep"></label>
         <label class="srow" for="ret2"><span>Rientro</span><input type="date" id="ret2" data-date="ret"></label>
+        <label class="srow" for="set-bday"><span>Compleanno<small>Per una sorpresa nella testata</small></span><input type="date" id="set-bday" data-set="bday"></label>
         <label class="srow" for="set-goal"><span>Obiettivo ECTS<small>Crediti del semestre nel Learning Agreement</small></span><input type="number" id="set-goal" data-set="goal" min="1" max="60" inputmode="numeric"></label>
       </section>
       <section class="card set" id="s-account">
@@ -1173,6 +1272,7 @@ Matteo De Vincenti</pre>
         <div class="srow"><span>Tema</span><span class="seg" data-seg="theme"><button type="button" data-v="auto">Auto</button><button type="button" data-v="light">Chiaro</button><button type="button" data-v="dark">Scuro</button></span></div>
         <div class="srow"><span>Testo</span><span class="seg" data-seg="text"><button type="button" data-v="n">Normale</button><button type="button" data-v="l">Grande</button></span></div>
         <label class="srow" for="set-motion"><span>Animazioni<small>La margherita che gira e le transizioni</small></span><input type="checkbox" role="switch" class="sw" id="set-motion" data-flag="motion"></label>
+        <label class="srow" for="set-sound"><span>Suoni<small>Clic sulle spunte e fanfara ai traguardi, leggeri</small></span><input type="checkbox" role="switch" class="sw" id="set-sound" data-flag="sound"></label>
         <label class="srow" for="set-intro"><span>Intro all'avvio<small>La margherita che sboccia quando apri l'app</small></span><input type="checkbox" role="switch" class="sw" id="set-intro" data-flag="intro"></label>
         <label class="srow" for="set-start"><span>Sezione iniziale</span><select id="set-start" data-set="start"><option value="oggi">Oggi</option><option value="soldi">Soldi</option><option value="studio">Studio</option><option value="inglese">Lingue</option><option value="vilnius">Vilnius</option></select></label>
       </section>
