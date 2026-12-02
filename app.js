@@ -23,7 +23,7 @@ const ENG=[
 ];
 const HOUSE='Miniappartamento: contratto, caparra e consegna delle chiavi';
 const BAGT=[['valigia','Giaccone imbottito per temperature sotto zero','',0],['valigia','Berretto, sciarpa e guanti','',0],['valigia','Scarponcini impermeabili con suola antiscivolo','',0],['valigia','Intimo termico e calze di lana','',0],['valigia','Adattatore per prese tipo F (le spine italiane grandi non entrano)','',0],['valigia','Crema idratante e burrocacao','',0],['valigia','Documenti e Learning Agreement nel bagaglio a mano','',0],['valigia','Pesare la valigia prima di partire','2027-01-31',0]];
-const VER='2.7.0';
+const VER='2.8.0';
 const SETD=()=>({name:'Matteo',uni:'European Humanities University',goal:30,theme:'auto',text:'n',motion:true,intro:true,start:'oggi',leads:[3,1,0],en:true,lt:true,onb:false,pin:null,push:false,cal:null,style:'flower',sound:true,bday:''});
 const mkTask=([ph,t,due,d])=>({id:uid(),ph,t,due,done:!!d});
 const DEF=()=>{
@@ -254,6 +254,7 @@ function petals(){const st=document.documentElement.dataset.style;let o='';for(l
  if(st==='inverno'){const d='M100 8V56M100 21L90 11M100 21L110 11M100 35L92 28M100 35L108 28';o+=`<g class="pt" ${t} style="color:var(--poff)"><path d="${d}" fill="none" stroke="#22140a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`}
  else if(st==='disco')o+=`<polygon class="pt" points="100,0 113,40 100,64 87,40" style="fill:var(--poff)" stroke="#22140a" stroke-width="3.5" stroke-linejoin="round" ${t}/>`;
  else if(st==='pop')o+=`<polygon class="pt" points="100,-2 118,60 82,60" style="fill:var(--poff)" stroke="#22140a" stroke-width="3.5" stroke-linejoin="round" ${t}/>`;
+ else if(st==='y2k')o+=`<path class="pt" d="M100 2C104 24 112 34 126 42C112 50 104 58 100 68C96 58 88 50 74 42C88 34 96 24 100 2Z" style="fill:var(--poff)" stroke="#22140a" stroke-width="3.5" stroke-linejoin="round" ${t}/>`;
  else if(st==='ambra')o+=`<path class="pt" d="M100 6C119 24 121 49 100 64C79 49 81 24 100 6Z" style="fill:var(--poff)" stroke="#22140a" stroke-width="3.5" ${t}/>`;
  else o+=`<ellipse class="pt" cx="100" cy="40" rx="17" ry="38" style="fill:var(--poff)" stroke="#22140a" stroke-width="3.5" ${t}/>`}
  $('#petals').innerHTML=o}
@@ -379,7 +380,7 @@ const FLW=c=>`<svg viewBox="-40 -40 80 80" width="22" height="22">${[0,72,144,21
 function burst(x,y,n){try{navigator.vibrate&&navigator.vibrate(n>15?[12,40,18]:14)}catch(e){}if(calm())return;const cs=pal();for(let i=0;i<n;i++){const a=Math.PI*2*i/n+Math.random()*.6,d=50+Math.random()*70,e=document.createElement('span');e.className='bst';e.innerHTML=FLW(cs[i%4]);e.style.setProperty('--x0',x+'px');e.style.setProperty('--y0',y+'px');e.style.setProperty('--x1',(x+Math.cos(a)*d).toFixed(0)+'px');e.style.setProperty('--y1',(y+Math.sin(a)*d-20).toFixed(0)+'px');e.style.setProperty('--r',(Math.random()*360-180).toFixed(0)+'deg');document.body.appendChild(e);setTimeout(()=>e.remove(),850)}}
 const LEADS=[[7,'7 giorni prima'],[3,'3 giorni prima'],[1,'il giorno prima'],[0,'il giorno stesso']];
 function leadsText(){const L=LEADS.filter(([n])=>S.set.leads.includes(n)).map(x=>x[1]);if(!L.length)return'Nessun momento scelto: seleziona almeno un avviso qui sotto.';return`Ti avviso ${L.length>1?L.slice(0,-1).join(', ')+' e '+L[L.length-1]:L[0]} di ogni scadenza della checklist.`}
-const STYLES={flower:'Flower power',sunset:"Tramonto '70",psy:'Psichedelico',disco:'Disco',avocado:'Avocado e senape',trispalve:'Trispalvė',ambra:'Ambra baltica',inverno:'Inverno a Vilnius',pop:'Pop art',sorbetto:'Sorbetto',tiedye:'Tie-dye'};
+const STYLES={flower:'Flower power',sunset:"Tramonto '70",psy:'Psichedelico',disco:'Disco',avocado:'Avocado e senape',trispalve:'Trispalvė',ambra:'Ambra baltica',inverno:'Inverno a Vilnius',pop:'Pop art',sorbetto:'Sorbetto',tiedye:'Tie-dye',y2k:'Y2K'};
 function effStyle(){const s=S.set.style||'flower';if(s!=='auto')return STYLES[s]?s:'flower';let w=null;try{w=(JSON.parse(localStorage.getItem('labas-wx'))||{}).w}catch(e){}
  const code=w&&w.current?+w.current.weather_code:null,t=w&&w.current?+w.current.temperature_2m:null;
  if(code!==null&&([71,73,75,77,85,86].includes(code)||t<=-3))return 'inverno';if(code!==null&&code<=1&&t>=18)return 'ambra';
