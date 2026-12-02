@@ -23,7 +23,7 @@ const ENG=[
 ];
 const HOUSE='Miniappartamento: contratto, caparra e consegna delle chiavi';
 const BAGT=[['valigia','Giaccone imbottito per temperature sotto zero','',0],['valigia','Berretto, sciarpa e guanti','',0],['valigia','Scarponcini impermeabili con suola antiscivolo','',0],['valigia','Intimo termico e calze di lana','',0],['valigia','Adattatore per prese tipo F (le spine italiane grandi non entrano)','',0],['valigia','Crema idratante e burrocacao','',0],['valigia','Documenti e Learning Agreement nel bagaglio a mano','',0],['valigia','Pesare la valigia prima di partire','2027-01-31',0]];
-const VER='2.9.0';
+const VER='2.9.1';
 const SETD=()=>({name:'Matteo',uni:'European Humanities University',goal:30,theme:'auto',text:'n',motion:true,intro:true,start:'oggi',leads:[3,1,0],en:true,lt:true,onb:false,pin:null,push:false,cal:null,style:'flower',sound:true,bday:''});
 const mkTask=([ph,t,due,d])=>({id:uid(),ph,t,due,done:!!d});
 const DEF=()=>{
@@ -862,7 +862,7 @@ function styleApply(v){S.set.style=v;save();settingsUI();petals();petalProg();se
 let morphing=false;
 async function morphTo(v){if(morphing)return;morphing=true;const toY=v==='y2k',m=$('#morph'),fast=calm();
  m.className=toY?'y2k':'s70';$('#moT').textContent=toY?'Benvenuto nel 2000':"Ritorno agli anni '70";
- $('#moIc').innerHTML=toY?'<svg viewBox="-50 -50 100 100"><defs><linearGradient id="mog" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6fc8"/><stop offset=".5" stop-color="#5ccfff"/><stop offset="1" stop-color="#d7ff5a"/></linearGradient></defs>'+[0,90,180,270].map(r=>`<path d="M0-48C3-20 8-10 20-4C8 2 3 12 0 40C-3 12-8 2-20-4C-8-10-3-20 0-48Z" fill="url(#mog)" stroke="#231436" stroke-width="3" transform="rotate(${r}) scale(.9)"/>`).join('')+'<circle r="12" fill="#fff" stroke="#231436" stroke-width="3"/></svg>'
+ $('#moIc').innerHTML=toY?'<svg viewBox="-50 -50 100 100"><defs><linearGradient id="mog" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2fa8"/><stop offset=".5" stop-color="#00b4ff"/><stop offset="1" stop-color="#c6ff1a"/></linearGradient></defs>'+[0,90,180,270].map(r=>`<path d="M0-48C3-20 8-10 20-4C8 2 3 12 0 40C-3 12-8 2-20-4C-8-10-3-20 0-48Z" fill="url(#mog)" stroke="#231436" stroke-width="3" transform="rotate(${r}) scale(.9)"/>`).join('')+'<circle r="12" fill="#fff" stroke="#231436" stroke-width="3"/></svg>'
   :'<svg viewBox="-50 -50 100 100">'+Array.from({length:12},(_,i)=>`<ellipse cx="0" cy="-28" rx="10" ry="20" fill="${i%2?'#ff7a1a':'#ff4f9a'}" stroke="#22140a" stroke-width="3" transform="rotate(${i*30})"/>`).join('')+'<circle r="17" fill="#ffc21a" stroke="#22140a" stroke-width="3"/></svg>';
  const N=12;$('#moBar').innerHTML='<i></i>'.repeat(N);const S2=toY?['Cambio i caratteri…','Lucido il cromo…','Accendo le stelline…']:['Ripianto i fiori…','Rimetto i caratteri di sempre…','Accendo la lava…'];
  m.setAttribute('aria-hidden','false');m.classList.add('on');try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
