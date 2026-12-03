@@ -17,8 +17,8 @@
 <link rel="preload" href="lib/shrikhand-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="lib/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Open Sans";font-style:normal;font-weight:300 800;font-display:swap;src:url(lib/opensans-latin.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF}
-@font-face{font-family:"Open Sans";font-style:normal;font-weight:300 800;font-display:swap;src:url(lib/opensans-latin-ext.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Nunito";font-style:normal;font-weight:200 1000;font-display:swap;src:url(lib/nunito-latin.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF}
+@font-face{font-family:"Nunito";font-style:normal;font-weight:200 1000;font-display:swap;src:url(lib/nunito-latin-ext.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Unbounded";font-style:normal;font-weight:200 900;font-display:swap;src:url(lib/unbounded-latin.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF}
 @font-face{font-family:"Unbounded";font-style:normal;font-weight:200 900;font-display:swap;src:url(lib/unbounded-latin-ext.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Sora";font-style:normal;font-weight:100 800;font-display:swap;src:url(lib/sora-latin.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF}
@@ -1010,12 +1010,15 @@ body.typing .dock{opacity:0;translate:0 30px;pointer-events:none}
 :root[data-style=aero]:not(.dk) body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='900' viewBox='0 0 800 900'%3E%3Cg fill='none' stroke='%23fff' stroke-linecap='round'%3E%3Cpath d='M-50 520C200 330 450 700 900 380' stroke-width='60' stroke-opacity='.08'/%3E%3Cpath d='M-50 540C210 360 460 720 900 410' stroke-width='3' stroke-opacity='.5'/%3E%3Cpath d='M-50 640C230 470 470 800 900 520' stroke-width='26' stroke-opacity='.07'/%3E%3Cpath d='M-50 650C240 485 480 812 900 535' stroke-width='1.6' stroke-opacity='.45'/%3E%3C/g%3E%3C/svg%3E") center/cover fixed,radial-gradient(ellipse at 30% 0%,#5fb8ff 0%,transparent 60%),linear-gradient(180deg,#1660b8 0%,#2f86da 45%,#76bdf0 100%) fixed!important}
 :root[data-style=aero]:not(.dk) .vh h2{color:#fff!important;text-shadow:0 1px 2px rgba(0,30,80,.6),0 0 18px rgba(170,220,255,.75)!important}
 :root[data-style=aero]:not(.dk) .vh .sub{color:#eaf5ff!important;text-shadow:0 1px 2px rgba(0,30,80,.55)}
-:root[data-style=aero] #hello{font-weight:600!important}
-:root[data-style=aero] .card{position:relative;padding-top:42px!important;border-radius:9px!important;box-shadow:0 0 0 1px light-dark(rgba(20,40,70,.55),rgba(160,210,255,.35)),0 0 0 7px light-dark(color-mix(in srgb,var(--sec) 32%,rgba(190,220,245,.85)),color-mix(in srgb,var(--sec) 25%,rgba(30,40,55,.9))),0 0 0 8px light-dark(rgba(20,40,70,.5),rgba(160,210,255,.3)),0 14px 30px rgba(0,25,60,.45)!important;margin-left:8px;margin-right:8px}
-:root[data-style=aero] .card::before{content:"";position:absolute;left:0;right:0;top:0;height:28px;border-radius:9px 9px 0 0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.65) 0 46%,rgba(255,255,255,.18) 54%,rgba(255,255,255,.3)),light-dark(color-mix(in srgb,var(--sec) 32%,#cfe4f5),color-mix(in srgb,var(--sec) 30%,#1b2632));border-bottom:1px solid light-dark(rgba(20,50,90,.3),rgba(160,210,255,.25))}
-:root[data-style=aero] .card::after{content:"";position:absolute;right:8px;top:5px;width:78px;height:19px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='78' height='19' viewBox='0 0 78 19'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.75'/%3E%3Cstop offset='.48' stop-color='%23fff' stop-opacity='.35'/%3E%3Cstop offset='.52' stop-color='%23fff' stop-opacity='.1'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='.25'/%3E%3C/linearGradient%3E%3ClinearGradient id='r' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e8a493'/%3E%3Cstop offset='.48' stop-color='%23d86d55'/%3E%3Cstop offset='.52' stop-color='%23c23a1e'/%3E%3Cstop offset='1' stop-color='%23d9633e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='%23263f5e' stroke-opacity='.7'%3E%3Crect x='.5' y='.5' width='22' height='17' rx='3' fill='url(%23g)'/%3E%3Crect x='22.5' y='.5' width='21' height='17' rx='3' fill='url(%23g)'/%3E%3Crect x='43.5' y='.5' width='34' height='17' rx='3' fill='url(%23r)'/%3E%3C/g%3E%3Cpath d='M7 12h9' stroke='%23fff' stroke-width='2.4'/%3E%3Crect x='28' y='5' width='10' height='8' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3Cpath d='M56 5l8 8M64 5l-8 8' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat}
-:root[data-style=aero] .card .card{padding-top:18px!important;margin:0}
+:root[data-style=aero] #hello{font-weight:900!important}
+:root[data-style=aero] .card{position:relative;padding-top:16px!important;border:7px solid transparent!important;border-top-width:30px!important;border-radius:10px!important;background:linear-gradient(light-dark(#fff,#10161e),light-dark(#f7fbff,#0c1117)) padding-box,linear-gradient(180deg,rgba(255,255,255,.8) 0,rgba(255,255,255,.4) 13px,rgba(255,255,255,.12) 16px,rgba(255,255,255,.22) 100%) border-box,linear-gradient(light-dark(color-mix(in srgb,var(--sec) 32%,rgba(232,244,255,.62)),color-mix(in srgb,var(--sec) 32%,rgba(60,78,100,.72))),light-dark(color-mix(in srgb,var(--sec) 32%,rgba(232,244,255,.62)),color-mix(in srgb,var(--sec) 32%,rgba(60,78,100,.72)))) border-box!important;-webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);box-shadow:0 0 0 1px light-dark(rgba(10,30,60,.6),rgba(150,200,255,.3)),inset 0 0 0 1px light-dark(rgba(20,50,90,.35),rgba(150,200,255,.18)),0 14px 30px rgba(0,25,60,.45)!important}
+:root[data-style=aero] .card::before{content:attr(data-wt);position:absolute;left:2px;right:86px;top:-25px;height:20px;line-height:20px;font:800 13.5px/20px "Nunito",system-ui,sans-serif;color:light-dark(#0b2440,#eaf5ff);text-shadow:0 0 6px light-dark(rgba(255,255,255,.95),rgba(0,0,0,.8)),0 0 12px light-dark(rgba(255,255,255,.8),rgba(0,0,0,.6));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+:root[data-style=aero] .card::after{content:"";position:absolute;right:-1px;top:-28px;width:78px;height:19px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='78' height='19' viewBox='0 0 78 19'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.75'/%3E%3Cstop offset='.48' stop-color='%23fff' stop-opacity='.35'/%3E%3Cstop offset='.52' stop-color='%23fff' stop-opacity='.1'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='.25'/%3E%3C/linearGradient%3E%3ClinearGradient id='r' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e8a493'/%3E%3Cstop offset='.48' stop-color='%23d86d55'/%3E%3Cstop offset='.52' stop-color='%23c23a1e'/%3E%3Cstop offset='1' stop-color='%23d9633e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='%23263f5e' stroke-opacity='.7'%3E%3Crect x='.5' y='.5' width='22' height='17' rx='3' fill='url(%23g)'/%3E%3Crect x='22.5' y='.5' width='21' height='17' rx='3' fill='url(%23g)'/%3E%3Crect x='43.5' y='.5' width='34' height='17' rx='3' fill='url(%23r)'/%3E%3C/g%3E%3Cpath d='M7 12h9' stroke='%23fff' stroke-width='2.4'/%3E%3Crect x='28' y='5' width='10' height='8' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3Cpath d='M56 5l8 8M64 5l-8 8' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat}
+:root[data-style=aero] .card .card{border:1px solid light-dark(#c9d9e8,#2a3747)!important;border-top-width:1px!important;padding-top:14px!important;-webkit-backdrop-filter:none;backdrop-filter:none;background:light-dark(#f7fbff,#0f151c)!important;box-shadow:none!important}
 :root[data-style=aero] .card .card::before,:root[data-style=aero] .card .card::after{display:none}
+:root[data-style=aero] body{font-weight:500}
+:root[data-style=aero] .vh{margin-bottom:22px}
+:root[data-style=aero] .card+.card,:root[data-style=aero] .card.mt{margin-top:18px}
 :root[data-style=aero] .btn{border-radius:3px!important;border:1px solid light-dark(#707070,#5b6b7c)!important;color:light-dark(#1b1b1b,#fff)!important;font-weight:600!important;box-shadow:inset 0 0 0 1px light-dark(rgba(255,255,255,.75),rgba(255,255,255,.12))!important;background:light-dark(linear-gradient(180deg,#eaf6fd 0%,#d9f0fc 45%,#bee6fd 50%,#a7d9f5 100%),linear-gradient(180deg,#3b5874 0%,#2b4560 48%,#1d3550 52%,#28466a 100%))!important;border-color:light-dark(#3c7fb1,#5f8fc0)!important}
 :root[data-style=aero] .btn.alt{background:light-dark(linear-gradient(180deg,#f2f2f2 0%,#ebebeb 45%,#dddddd 50%,#cfcfcf 100%),linear-gradient(180deg,#3a3f46 0%,#2c3138 48%,#202429 52%,#2a2f36 100%))!important;border-color:light-dark(#707070,#5b6b7c)!important}
 :root[data-style=aero] .btn:active{background:light-dark(linear-gradient(180deg,#e5f4fc 0%,#c4e5f6 45%,#98d1ef 50%,#68b3db 100%),#1d3550)!important}
@@ -1026,18 +1029,18 @@ body.typing .dock{opacity:0;translate:0 30px;pointer-events:none}
 :root[data-style=aero] .task.done .tick span svg{display:none}
 :root[data-style=aero] .task.done .tick span::after{content:"";width:6px;height:11px;border:solid #1d5aa8;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
 :root[data-style=aero].dk .task.done .tick span::after{border-color:#7fc3ff}
-:root[data-style=aero] #toast{background:linear-gradient(180deg,#fff,#e4ecf7)!important;color:#1e1e1e!important;border:1px solid #767676!important;border-radius:6px!important;box-shadow:0 6px 18px rgba(0,0,0,.35)!important;font-family:"Open Sans",system-ui,sans-serif}
+:root[data-style=aero] #toast{background:linear-gradient(180deg,#fff,#e4ecf7)!important;color:#1e1e1e!important;border:1px solid #767676!important;border-radius:6px!important;box-shadow:0 6px 18px rgba(0,0,0,.35)!important;font-family:"Nunito",system-ui,sans-serif}
 :root[data-style=aero] #toast button{color:#0066cc!important}
 :root[data-style=aero] .setnav a{border-radius:3px!important;border:1px solid light-dark(rgba(20,50,90,.45),rgba(160,210,255,.3))!important;background:light-dark(linear-gradient(180deg,rgba(255,255,255,.85) 0 48%,rgba(225,238,250,.85) 52%),rgba(255,255,255,.06))!important;color:light-dark(#10304f,#dcefff)!important;box-shadow:none!important}
 :root[data-style=aero] .setnav a.on{background:linear-gradient(180deg,#eaf6fd 0 45%,#bee6fd 50%,#a7d9f5)!important;border-color:#3c7fb1!important;color:#0d2d4a!important;transform:none}
-:root[data-style=aero] .dock{left:0!important;right:0!important;bottom:0!important;transform:none!important;max-width:none!important;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(255,255,255,.28) 0 1px,rgba(70,100,140,.55) 1px,rgba(20,40,70,.72) 48%,rgba(8,18,34,.86) 52%,rgba(15,30,55,.85));-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border-top:1px solid rgba(0,0,0,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+:root[data-style=aero] .dock{left:0!important;right:0!important;bottom:0!important;transform:none!important;max-width:none!important;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(255,255,255,.3) 0 1px,rgba(90,130,180,.38) 1px,rgba(30,60,100,.5) 48%,rgba(10,22,40,.66) 52%,rgba(20,40,70,.62));-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border-top:1px solid rgba(0,0,0,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 :root[data-style=aero] .dock nav{flex:1;justify-content:space-around;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0!important}
 :root[data-style=aero] .dock nav a{min-width:46px!important;min-height:42px!important;padding:0 10px!important;border-radius:4px!important;border:1px solid transparent}
 :root[data-style=aero] .dock nav a span{display:none!important}
 :root[data-style=aero] .dock nav a.on{border:1px solid rgba(255,255,255,.55)!important;background:radial-gradient(ellipse at 50% 110%,color-mix(in srgb,var(--sec) 90%,#fff) 0,transparent 70%),linear-gradient(180deg,rgba(255,255,255,.35) 0 48%,rgba(255,255,255,.08) 52%)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),0 0 10px color-mix(in srgb,var(--sec) 60%,transparent)!important;padding:0 10px!important}
 :root[data-style=aero] .navplus{order:-1;width:46px!important;height:46px!important;margin:0 2px 0 0!important}
 .tray{display:none}
-:root[data-style=aero] .tray{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;padding:0 4px;color:#fff;font-family:"Open Sans",system-ui,sans-serif;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.6);border-left:1px solid rgba(255,255,255,.15)}
+:root[data-style=aero] .tray{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;padding:0 4px;color:#fff;font-family:"Nunito",system-ui,sans-serif;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.6);border-left:1px solid rgba(255,255,255,.15)}
 :root[data-style=aero] .tray b{font-size:13px;font-weight:600}
 :root[data-style=aero] .tray small{font-size:11px;opacity:.9}
 :root[data-style=aero] #scroller{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
@@ -1062,49 +1065,49 @@ body.typing .dock{opacity:0;translate:0 30px;pointer-events:none}
 .mo-s{display:block;margin-top:10px;font-weight:800;font-size:14px}
 #morph.y2k .mo-s{font-family:"Sora",system-ui,sans-serif}
 /* ===== 2.10 tema Aero (stile Windows Vista/7) ===== */
-:root[data-style=aero] body{font-family:"Open Sans",system-ui,sans-serif}
-:root[data-style=aero] h1,:root[data-style=aero] h2,:root[data-style=aero] h3{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .count b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .up b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .big{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .ring b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .fc b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] pre.tpl{font-family:"Open Sans",system-ui,sans-serif}
-:root[data-style=aero] .pc b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .num b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .wk h4{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .fact b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .pdf{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .sp-t{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .ogrid b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .tcell b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .exr b.n{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .leaflet-popup-content{font-family:"Open Sans",system-ui,sans-serif}
-:root[data-style=aero] .wrclock{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .pinlock b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .phdone summary b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .qamt input{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .qamt span{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .itop>b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] h3{font-family:"Open Sans",system-ui,sans-serif}
-:root[data-style=aero] .phdone summary b,:root[data-style=aero] .wk h4{font-family:"Open Sans",system-ui,sans-serif}
-:root[data-style=aero] .big,:root[data-style=aero] .tcell b,:root[data-style=aero] .num b,:root[data-style=aero] .wrclock,:root[data-style=aero] .itop>b,:root[data-style=aero] .ring b,:root[data-style=aero] .up b,:root[data-style=aero] .exr b.n,:root[data-style=aero] .qamt input,:root[data-style=aero] .qamt span,:root[data-style=aero] .count b,:root[data-style=aero] .fact b,:root[data-style=aero] .btn,:root[data-style=aero] .chip,:root[data-style=aero] .cnt,:root[data-style=aero] .mcol em{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
-:root[data-style=aero] .tb-w b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
-:root[data-style=aero] .tb-s b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
-:root[data-style=aero] .dock nav a{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
-:root[data-style=aero] .shrow .it b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
-:root[data-style=aero] .shrow .q{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
-:root[data-style=aero] .sst{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .bigi b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
-:root[data-style=aero] .wd b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
-:root[data-style=aero] .fest .dd b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
-:root[data-style=aero] .stslide .big{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .stslide h2{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
-:root[data-style=aero] .tmt b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
-:root[data-style=aero] .tmrow b,:root[data-style=aero] .mrow b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
-:root[data-style=aero] .streak .sk1 b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
-:root[data-style=aero] .pgh b{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
-:root[data-style=aero] #morph.s70 .mo-t{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
+:root[data-style=aero] body{font-family:"Nunito",system-ui,sans-serif}
+:root[data-style=aero] h1,:root[data-style=aero] h2,:root[data-style=aero] h3{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .count b{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .up b{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .big{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .ring b{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .fc b{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] pre.tpl{font-family:"Nunito",system-ui,sans-serif}
+:root[data-style=aero] .pc b{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .num b{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .wk h4{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .fact b{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .pdf{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .sp-t{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .ogrid b{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .tcell b{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .exr b.n{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .leaflet-popup-content{font-family:"Nunito",system-ui,sans-serif}
+:root[data-style=aero] .wrclock{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .pinlock b{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .phdone summary b{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .qamt input{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .qamt span{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .itop>b{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] h3{font-family:"Nunito",system-ui,sans-serif}
+:root[data-style=aero] .phdone summary b,:root[data-style=aero] .wk h4{font-family:"Nunito",system-ui,sans-serif}
+:root[data-style=aero] .big,:root[data-style=aero] .tcell b,:root[data-style=aero] .num b,:root[data-style=aero] .wrclock,:root[data-style=aero] .itop>b,:root[data-style=aero] .ring b,:root[data-style=aero] .up b,:root[data-style=aero] .exr b.n,:root[data-style=aero] .qamt input,:root[data-style=aero] .qamt span,:root[data-style=aero] .count b,:root[data-style=aero] .fact b,:root[data-style=aero] .btn,:root[data-style=aero] .chip,:root[data-style=aero] .cnt,:root[data-style=aero] .mcol em{font-family:"Nunito",system-ui,sans-serif;font-weight:800;letter-spacing:0}
+:root[data-style=aero] .tb-w b{font-family:"Nunito",system-ui,sans-serif;font-weight:800;letter-spacing:0}
+:root[data-style=aero] .tb-s b{font-family:"Nunito",system-ui,sans-serif;font-weight:800;letter-spacing:0}
+:root[data-style=aero] .dock nav a{font-family:"Nunito",system-ui,sans-serif;font-weight:800;letter-spacing:0}
+:root[data-style=aero] .shrow .it b{font-family:"Nunito",system-ui,sans-serif;font-weight:800;letter-spacing:0}
+:root[data-style=aero] .shrow .q{font-family:"Nunito",system-ui,sans-serif;font-weight:800;letter-spacing:0}
+:root[data-style=aero] .sst{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .bigi b{font-family:"Nunito",system-ui,sans-serif;font-weight:800;letter-spacing:0}
+:root[data-style=aero] .wd b{font-family:"Nunito",system-ui,sans-serif;font-weight:800;letter-spacing:0}
+:root[data-style=aero] .fest .dd b{font-family:"Nunito",system-ui,sans-serif;font-weight:800;letter-spacing:0}
+:root[data-style=aero] .stslide .big{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .stslide h2{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+:root[data-style=aero] .tmt b{font-family:"Nunito",system-ui,sans-serif;font-weight:800;letter-spacing:0}
+:root[data-style=aero] .tmrow b,:root[data-style=aero] .mrow b{font-family:"Nunito",system-ui,sans-serif;font-weight:800;letter-spacing:0}
+:root[data-style=aero] .streak .sk1 b{font-family:"Nunito",system-ui,sans-serif;font-weight:800;letter-spacing:0}
+:root[data-style=aero] .pgh b{font-family:"Nunito",system-ui,sans-serif;font-weight:800;letter-spacing:0}
+:root[data-style=aero] #morph.s70 .mo-t{font-family:"Nunito",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
 :root[data-style=aero]{--pink:#1f8fff;--orange:#2fc46a;--yel:#ffd34d;--mint:#35d6ff;--green:light-dark(#0b6b35,#4fe08a);--red:light-dark(#c4262e,#ff6a6a);--bgL:#e6f2fb;--cardL:#ffffff;--softL:#e3f0fa;--inkL:#0d2d4a;--heroS:#2f9dff}
 :root[data-style=aero] body{--sec:#2f9dff}
 :root[data-style=aero] body[data-view=soldi]{--sec:#2fb85f}
@@ -1117,13 +1120,9 @@ body.typing .dock{opacity:0;translate:0 30px;pointer-events:none}
 :root[data-style=aero].dk .hero{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='360' viewBox='0 0 600 360'%3E%3Cg fill='none' stroke='%23fff' stroke-linecap='round'%3E%3Cpath d='M-20 250C120 150 300 330 640 170' stroke-width='26' stroke-opacity='.16'/%3E%3Cpath d='M-20 262C130 170 310 340 640 188' stroke-width='3' stroke-opacity='.75'/%3E%3Cpath d='M-20 300C160 220 330 360 640 240' stroke-width='12' stroke-opacity='.12'/%3E%3Cpath d='M-20 306C170 232 340 366 640 250' stroke-width='1.6' stroke-opacity='.6'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(ellipse at 20% 110%,rgba(40,240,170,.45),transparent 55%),radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--sec) 55%,transparent),transparent 55%)!important;background-size:cover,auto,auto}
 :root[data-style=aero]:not(.dk) .hero #hello,:root[data-style=aero]:not(.dk) .hero #cline,:root[data-style=aero]:not(.dk) .hero #lead{color:#fff!important;text-shadow:0 1px 2px rgba(0,30,70,.55),0 0 14px rgba(0,60,140,.45)!important}
 :root[data-style=aero] #hello{text-shadow:0 1px 2px rgba(0,30,70,.55),0 0 18px rgba(120,200,255,.7)!important;letter-spacing:-.02em}
-:root[data-style=aero] .view h2{font-weight:300!important;letter-spacing:-.02em;color:light-dark(#0f4c8a,#bfe6ff);text-shadow:0 1px 0 #fff,0 0 16px rgba(80,170,255,.35)!important}
+:root[data-style=aero] .view h2{font-weight:800!important;letter-spacing:-.01em;color:light-dark(#0f4c8a,#bfe6ff);text-shadow:0 1px 0 #fff,0 0 16px rgba(80,170,255,.35)!important}
 :root[data-style=aero].dk .view h2{text-shadow:0 0 16px rgba(80,170,255,.55)!important}
-:root[data-style=aero] .card{border:1px solid light-dark(rgba(255,255,255,.95),rgba(255,255,255,.18))!important;border-radius:12px!important;background:light-dark(linear-gradient(180deg,#fff,#f6fbff),linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03)))!important;box-shadow:0 0 0 6px color-mix(in srgb,var(--sec) 28%,transparent),0 0 0 7px light-dark(rgba(10,50,100,.28),rgba(140,200,255,.25)),0 12px 26px light-dark(rgba(0,60,130,.18),rgba(0,0,0,.6)),inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.12))!important}
-:root[data-style=aero] .btn{border:1px solid light-dark(#3a6ea5,rgba(160,210,255,.6))!important;border-radius:8px!important;box-shadow:0 1px 3px rgba(0,40,90,.3),inset 0 0 0 1px rgba(255,255,255,.5)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.7) 0 48%,rgba(255,255,255,.12) 52%,rgba(255,255,255,0))!important;color:light-dark(#0d2d4a,#fff)!important}
-:root[data-style=aero] .btn.alt{background-color:light-dark(#eef4fa,#1a2633)!important}
 :root[data-style=aero] .chip{border-radius:8px!important;background-image:linear-gradient(180deg,rgba(255,255,255,.75) 0 48%,rgba(255,255,255,.15) 52%)!important;box-shadow:0 1px 3px rgba(0,40,90,.35)!important}
-:root[data-style=aero] input,:root[data-style=aero] select,:root[data-style=aero] textarea{border-radius:6px;border-color:light-dark(#9cb7d0,rgba(160,210,255,.35))}
 :root[data-style=aero] .mini{background:light-dark(linear-gradient(180deg,#d7e4ee,#f3f8fc),rgba(255,255,255,.08))!important;border-radius:4px!important;box-shadow:inset 0 1px 2px rgba(0,40,90,.3);height:14px}
 :root[data-style=aero] .mini i{border-radius:3px!important;animation:aerobar 2.2s linear infinite!important;background:linear-gradient(180deg,rgba(255,255,255,.75) 0 45%,rgba(255,255,255,0) 55%),linear-gradient(90deg,#1ec46a,#5ee08f 50%,#1ec46a) !important;background-size:100% 100%,60px 100%!important}
 @keyframes aerobar{to{background-position:0 0,60px 0}}
@@ -1140,8 +1139,8 @@ body.typing .dock{opacity:0;translate:0 30px;pointer-events:none}
 :root[data-style=aero] .navplus svg{position:relative;filter:drop-shadow(0 1px 1px rgba(0,30,80,.6))}
 #morph.aero{background:radial-gradient(ellipse at 20% 115%,rgba(120,255,190,.7),transparent 55%),linear-gradient(180deg,#0a63c9,#3fb0ff 55%,#bfe9ff);color:#fff}
 #morph.aero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='360' viewBox='0 0 600 360'%3E%3Cg fill='none' stroke='%23fff' stroke-linecap='round'%3E%3Cpath d='M-20 250C120 150 300 330 640 170' stroke-width='26' stroke-opacity='.16'/%3E%3Cpath d='M-20 262C130 170 310 340 640 188' stroke-width='3' stroke-opacity='.75'/%3E%3Cpath d='M-20 300C160 220 330 360 640 240' stroke-width='12' stroke-opacity='.12'/%3E%3Cpath d='M-20 306C170 232 340 366 640 250' stroke-width='1.6' stroke-opacity='.6'/%3E%3C/g%3E%3C/svg%3E") center bottom/cover no-repeat}
-#morph.aero .mo-t{font-family:"Open Sans",system-ui,sans-serif;font-weight:300;font-size:28px;text-shadow:0 1px 3px rgba(0,30,80,.6),0 0 18px rgba(150,220,255,.8)}
-#morph.aero .mo-s{font-family:"Open Sans",system-ui,sans-serif;font-weight:600;text-shadow:0 1px 2px rgba(0,30,80,.6)}
+#morph.aero .mo-t{font-family:"Nunito",system-ui,sans-serif;font-weight:800;font-size:28px;text-shadow:0 1px 3px rgba(0,30,80,.6),0 0 18px rgba(150,220,255,.8)}
+#morph.aero .mo-s{font-family:"Nunito",system-ui,sans-serif;font-weight:600;text-shadow:0 1px 2px rgba(0,30,80,.6)}
 #morph.aero .mo-bar{border:1px solid rgba(255,255,255,.8);border-radius:4px;background:rgba(255,255,255,.25);gap:2px;padding:2px;box-shadow:inset 0 1px 2px rgba(0,30,80,.4)}
 #morph.aero .mo-bar i{border-radius:2px;opacity:0}
 #morph.aero .mo-bar i.f{opacity:1;background:linear-gradient(180deg,#b9ffd0 0 45%,#22c26a 55%,#3fdc85)}

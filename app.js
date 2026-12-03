@@ -23,7 +23,7 @@ const ENG=[
 ];
 const HOUSE='Miniappartamento: contratto, caparra e consegna delle chiavi';
 const BAGT=[['valigia','Giaccone imbottito per temperature sotto zero','',0],['valigia','Berretto, sciarpa e guanti','',0],['valigia','Scarponcini impermeabili con suola antiscivolo','',0],['valigia','Intimo termico e calze di lana','',0],['valigia','Adattatore per prese tipo F (le spine italiane grandi non entrano)','',0],['valigia','Crema idratante e burrocacao','',0],['valigia','Documenti e Learning Agreement nel bagaglio a mano','',0],['valigia','Pesare la valigia prima di partire','2027-01-31',0]];
-const VER='2.11.0';
+const VER='2.11.1';
 const SETD=()=>({name:'Matteo',uni:'European Humanities University',goal:30,theme:'auto',text:'n',motion:true,intro:true,start:'oggi',leads:[3,1,0],en:true,lt:true,onb:false,pin:null,push:false,cal:null,style:'flower',sound:true,bday:''});
 const mkTask=([ph,t,due,d])=>({id:uid(),ph,t,due,done:!!d});
 const DEF=()=>{
@@ -869,7 +869,7 @@ async function morphTo(v){if(morphing)return;morphing=true;const F=fam(v),toY=F=
  const N=12;$('#moBar').innerHTML='<i></i>'.repeat(N);const S2=toA?['Riempio il cielo…','Soffio le bolle…','Lucido il vetro…']:toY?['Cambio i caratteri…','Lucido il cromo…','Accendo le stelline…']:['Ripianto i fiori…','Rimetto i caratteri di sempre…','Accendo la lava…'];
  m.setAttribute('aria-hidden','false');m.classList.add('on');try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
  const dur=fast?500:1700,t0=performance.now(),bars=[...$('#moBar').children];let applied=false;
- const fontP=(toA?Promise.all([document.fonts.load('700 20px "Open Sans"'),document.fonts.load('300 20px "Open Sans"'),document.fonts.load('400 16px "Open Sans"')]):toY?Promise.all([document.fonts.load('800 20px Unbounded'),document.fonts.load('600 20px Unbounded'),document.fonts.load('400 16px Sora'),document.fonts.load('700 16px Sora')]):Promise.all([document.fonts.load('20px Shrikhand'),document.fonts.load('700 20px Corben')])).catch(()=>{});
+ const fontP=(toA?Promise.all([document.fonts.load('900 20px Nunito'),document.fonts.load('800 20px Nunito'),document.fonts.load('500 16px Nunito')]):toY?Promise.all([document.fonts.load('800 20px Unbounded'),document.fonts.load('600 20px Unbounded'),document.fonts.load('400 16px Sora'),document.fonts.load('700 16px Sora')]):Promise.all([document.fonts.load('20px Shrikhand'),document.fonts.load('700 20px Corben')])).catch(()=>{});
  await new Promise(res=>{const step=()=>{const p=Math.min(1,(performance.now()-t0)/dur);bars.forEach((b,i)=>b.classList.toggle('f',i<Math.round(p*N)));$('#moS').textContent=S2[Math.min(S2.length-1,Math.floor(p*S2.length))];
   if(!applied&&p>=.45){applied=true;styleApply(v)}if(p<1)requestAnimationFrame(step);else res()};requestAnimationFrame(step)});
  await fontP;sfx(toY||toA?'chime':'fanfare');m.classList.remove('on');setTimeout(()=>{m.setAttribute('aria-hidden','true');morphing=false;burst(innerWidth/2,innerHeight/2,toY?18:22)},260)}
@@ -996,7 +996,7 @@ const EART={"default": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50
 function emptyArt(root){(root||document).querySelectorAll('.empty:not(.has-art)').forEach(el=>{const v=(el.closest('.view')||{}).id,k=v?v.replace('v-',''):'default';const svg=EART[k]||EART.default;if(!svg)return;el.classList.add('has-art');el.insertAdjacentHTML('afterbegin',`<span class="eart" aria-hidden="true">${svg}</span>`)})}
 /* 2.6: un solo osservatore, subito e solo quando arrivano elementi nuovi (non a ogni numero che scorre) */
 new MutationObserver(recs=>{let main=false,any=false;for(const r of recs){for(const n of r.addedNodes){if(n.nodeType===1){any=true;if(!main&&n.closest&&n.closest('#main'))main=true}}if(any&&main)break}
- if(!any)return;if(main)markRows();floatLabels();emptyArt()}).observe(document.body,{childList:true,subtree:true});
+ if(!any)return;if(main)markRows();floatLabels();emptyArt();if(typeof winTitles==='function')winTitles()}).observe(document.body,{childList:true,subtree:true});
 
 /* ===== 2.5: scorciatoie dall'icona ===== */
 (()=>{const q=new URLSearchParams(location.search).get('add');if(q!=='spesa'&&q!=='diario')return;try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
@@ -1134,8 +1134,9 @@ function heroDeco(){const h=$('#hdeco');if(!h)return;const k=specialDay();h.clas
  const L={bday:`Buon compleanno${nm?', '+nm:''}! Tanti auguri da Labas.`,carnival:'Oggi è Užgavėnės: si mangiano i blynai, le frittelle, e si scaccia l\'inverno bruciando la Morė.',jonines:'Joninės: la notte più corta dell\'anno, tra falò e corone di fiori.',flag:`Oggi è festa nazionale in Lituania${F?': '+F:''}.`,xmas:'Buone feste! Linksmų Kalėdų, come si dice a Vilnius.',newyear:'Buon anno! Laimingų Naujųjų metų.'}[k];if(L)lead.textContent=L}
 
 /* 2.11: orologio nella barra (tema Aero) */
+function winTitles(){document.querySelectorAll('.card').forEach(c=>{if(c.parentElement&&c.parentElement.closest('.card'))return;let t=c.id==='today'?'Oggi a Vilnius':'';if(!t){const h=c.querySelector('h3,h4,.h3,b.ttl');t=h?h.textContent:''}if(!t){const v=c.closest('.view');const h=v&&v.querySelector('.vh h2');t=h?h.textContent:'Labas'}t=t.replace(/\s+/g,' ').trim();if(c.dataset.wt!==t)c.dataset.wt=t})}
 function trayTick(){const t=$('#tray');if(!t)return;const d=new Date(),tm=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Vilnius',hour:'2-digit',minute:'2-digit'}).format(d),dt=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Vilnius',day:'2-digit',month:'2-digit',year:'numeric'}).format(d);t.innerHTML=`<b>${tm}</b><small>${dt}</small>`}
-trayTick();setInterval(trayTick,20000);
+trayTick();setInterval(trayTick,20000);winTitles();
 window.addEventListener('online',()=>{if(USER){pull();drain()}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&USER)pull()});
 try{if(window.supabase&&window.supabase.createClient)SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true,storageKey:'labas-auth'}})}catch(e){SB=null}
