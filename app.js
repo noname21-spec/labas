@@ -23,7 +23,7 @@ const ENG=[
 ];
 const HOUSE='Miniappartamento: contratto, caparra e consegna delle chiavi';
 const BAGT=[['valigia','Giaccone imbottito per temperature sotto zero','',0],['valigia','Berretto, sciarpa e guanti','',0],['valigia','Scarponcini impermeabili con suola antiscivolo','',0],['valigia','Intimo termico e calze di lana','',0],['valigia','Adattatore per prese tipo F (le spine italiane grandi non entrano)','',0],['valigia','Crema idratante e burrocacao','',0],['valigia','Documenti e Learning Agreement nel bagaglio a mano','',0],['valigia','Pesare la valigia prima di partire','2027-01-31',0]];
-const VER='2.9.1';
+const VER='2.9.2';
 const SETD=()=>({name:'Matteo',uni:'European Humanities University',goal:30,theme:'auto',text:'n',motion:true,intro:true,start:'oggi',leads:[3,1,0],en:true,lt:true,onb:false,pin:null,push:false,cal:null,style:'flower',sound:true,bday:''});
 const mkTask=([ph,t,due,d])=>({id:uid(),ph,t,due,done:!!d});
 const DEF=()=>{
@@ -1009,7 +1009,12 @@ const SND={c:null};
 function sctx(){if(S.set.sound===false)return null;try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
  if(!SND.c){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;try{SND.c=new A()}catch(e){return null}}if(SND.c.state==='suspended')SND.c.resume().catch(()=>{});return SND.c}
 function tone(f,t0,d,type,v){const c=sctx();if(!c)return;const o=c.createOscillator(),g=c.createGain(),s=c.currentTime+t0;o.type=type||'triangle';o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v||.06,s+.012);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+d+.03)}
-function sfx(k){if(S.set.sound===false)return;try{
+function sfx(k){if(S.set.sound===false)return;if(document.documentElement.dataset.style==='y2k'){try{
+ if(k==='tick')tone(1760,0,.05,'square',.03);
+ else if(k==='pop'){tone(1320,0,.04,'square',.03);tone(1760,.05,.05,'square',.03)}
+ else if(k==='chime'){[0,.18].forEach(t=>{tone(1568,t,.08,'square',.035);tone(2093,t+.09,.08,'square',.035)})}
+ else if(k==='fanfare'){[1047,1319,1568,2093,1568,2093].forEach((f,i)=>tone(f,i*.085,.09,'square',.035))}}catch(e){}return}
+ try{
  if(k==='tick'){tone(880,0,.06,'square',.025);tone(1320,.035,.09,'triangle',.045)}
  else if(k==='pop'){tone(520,0,.05,'sine',.05);tone(780,.03,.07,'sine',.045)}
  else if(k==='fanfare'){[523,659,784].forEach((f,i)=>tone(f,i*.1,.22,'square',.03));[523,659,784].forEach((f,i)=>tone(f,i*.1,.25,'triangle',.05));tone(1047,.32,.55,'triangle',.06);tone(1319,.32,.55,'sine',.035)}
