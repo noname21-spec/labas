@@ -23,7 +23,7 @@ const ENG=[
 ];
 const HOUSE='Miniappartamento: contratto, caparra e consegna delle chiavi';
 const BAGT=[['valigia','Giaccone imbottito per temperature sotto zero','',0],['valigia','Berretto, sciarpa e guanti','',0],['valigia','Scarponcini impermeabili con suola antiscivolo','',0],['valigia','Intimo termico e calze di lana','',0],['valigia','Adattatore per prese tipo F (le spine italiane grandi non entrano)','',0],['valigia','Crema idratante e burrocacao','',0],['valigia','Documenti e Learning Agreement nel bagaglio a mano','',0],['valigia','Pesare la valigia prima di partire','2027-01-31',0]];
-const VER='2.10.0';
+const VER='2.11.0';
 const SETD=()=>({name:'Matteo',uni:'European Humanities University',goal:30,theme:'auto',text:'n',motion:true,intro:true,start:'oggi',leads:[3,1,0],en:true,lt:true,onb:false,pin:null,push:false,cal:null,style:'flower',sound:true,bday:''});
 const mkTask=([ph,t,due,d])=>({id:uid(),ph,t,due,done:!!d});
 const DEF=()=>{
@@ -1133,6 +1133,9 @@ function heroDeco(){const h=$('#hdeco');if(!h)return;const k=specialDay();h.clas
  const lead=$('#lead'),nm=(S.set.name||'').trim();if(!lead)return;const F=k==='flag'?(festList().find(f=>f.d===tdy())||{}).n:'';
  const L={bday:`Buon compleanno${nm?', '+nm:''}! Tanti auguri da Labas.`,carnival:'Oggi è Užgavėnės: si mangiano i blynai, le frittelle, e si scaccia l\'inverno bruciando la Morė.',jonines:'Joninės: la notte più corta dell\'anno, tra falò e corone di fiori.',flag:`Oggi è festa nazionale in Lituania${F?': '+F:''}.`,xmas:'Buone feste! Linksmų Kalėdų, come si dice a Vilnius.',newyear:'Buon anno! Laimingų Naujųjų metų.'}[k];if(L)lead.textContent=L}
 
+/* 2.11: orologio nella barra (tema Aero) */
+function trayTick(){const t=$('#tray');if(!t)return;const d=new Date(),tm=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Vilnius',hour:'2-digit',minute:'2-digit'}).format(d),dt=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Vilnius',day:'2-digit',month:'2-digit',year:'numeric'}).format(d);t.innerHTML=`<b>${tm}</b><small>${dt}</small>`}
+trayTick();setInterval(trayTick,20000);
 window.addEventListener('online',()=>{if(USER){pull();drain()}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&USER)pull()});
 try{if(window.supabase&&window.supabase.createClient)SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true,storageKey:'labas-auth'}})}catch(e){SB=null}
