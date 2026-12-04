@@ -1607,6 +1607,13 @@ nav svg{width:22px;height:22px}
 /* «Riprova» del meteo */
 :root[data-style=mac] .wxretry{border:1px solid light-dark(#a5a5a5,#5a5a5e)!important;border-radius:5px!important;color:light-dark(#222,#eee)!important;background:linear-gradient(180deg,light-dark(#fefefe,#5a5a5e),light-dark(#e3e3e3,#3c3c40))!important;box-shadow:0 1px 1px rgba(0,0,0,.2)!important}
 :root[data-style=aero] .wxretry{border:1px solid light-dark(#707070,#5b6b7c)!important;border-radius:3px!important;color:light-dark(#1b1b1b,#eaf5ff)!important;background:light-dark(linear-gradient(180deg,#f2f2f2 0%,#ebebeb 45%,#dddddd 50%,#cfcfcf 100%),linear-gradient(180deg,#3a4250 0 45%,#2a303a 50%,#232830 100%))!important;box-shadow:inset 0 0 0 1px light-dark(rgba(255,255,255,.7),rgba(255,255,255,.1))!important}
+
+/* barra di caricamento di Mountain Lion: binario grigio incavato e riempimento acqua a strisce che scorrono, con le estremità arrotondate */
+#morph.mac .mo-bar{position:relative;display:block!important;width:230px!important;height:14px!important;padding:0!important;margin-left:auto;margin-right:auto;border:1px solid rgba(8,8,30,.6)!important;border-radius:8px!important;overflow:hidden;background:linear-gradient(180deg,#a3a8b4 0%,#d6d9e0 50%,#eceef2 100%)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.22)!important}
+#morph.mac .mo-bar i{display:none!important}
+#morph.mac .mo-bar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0) * 100%);border-radius:7px;transition:width .18s linear;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.34) 0 7px,rgba(255,255,255,0) 7px 14px),linear-gradient(180deg,#d2eaff 0%,#86c2fd 40%,#3a8ff5 52%,#4f9ff9 78%,#93cbff 100%);background-size:19.8px 100%,100% 100%;box-shadow:inset 0 0 0 1px rgba(20,70,170,.5),inset 0 1px 0 rgba(255,255,255,.65);animation:ltpole .55s linear infinite}
+@keyframes ltpole{to{background-position:19.8px 0,0 0}}
+@media (prefers-reduced-motion:reduce){#morph.mac .mo-bar::before{animation:none}}
 </style>
 </head>
 <body>

@@ -870,7 +870,7 @@ async function morphTo(v){if(morphing)return;morphing=true;const F=fam(v),toY=F=
  m.setAttribute('aria-hidden','false');m.classList.add('on');try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
  const dur=fast?500:1700,t0=performance.now(),bars=[...$('#moBar').children];let applied=false;
  const fontP=(toQ||toM?Promise.resolve():toA?Promise.all([document.fonts.load('900 20px Nunito'),document.fonts.load('800 20px Nunito'),document.fonts.load('500 16px Nunito')]):toY?Promise.all([document.fonts.load('800 20px Unbounded'),document.fonts.load('600 20px Unbounded'),document.fonts.load('400 16px Sora'),document.fonts.load('700 16px Sora')]):Promise.all([document.fonts.load('20px Shrikhand'),document.fonts.load('700 20px Corben')])).catch(()=>{});
- await new Promise(res=>{const step=()=>{const p=Math.min(1,(performance.now()-t0)/dur);bars.forEach((b,i)=>b.classList.toggle('f',i<Math.round(p*N)));$('#moS').textContent=S2[Math.min(S2.length-1,Math.floor(p*S2.length))];
+ await new Promise(res=>{const step=()=>{const p=Math.min(1,(performance.now()-t0)/dur);bars.forEach((b,i)=>b.classList.toggle('f',i<Math.round(p*N)));$('#moBar').style.setProperty('--p',p.toFixed(3));$('#moS').textContent=S2[Math.min(S2.length-1,Math.floor(p*S2.length))];
   if(!applied&&p>=.45){applied=true;styleApply(v)}if(p<1)requestAnimationFrame(step);else res()};requestAnimationFrame(step)});
  await fontP;sfx(toY||toA||toM||toQ?'chime':'fanfare');m.classList.remove('on');setTimeout(()=>{m.setAttribute('aria-hidden','true');morphing=false;burst(innerWidth/2,innerHeight/2,toY?18:22)},260)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-stylev]');if(!b)return;const v=b.dataset.stylev,cur=document.documentElement.dataset.style,next=v==='auto'?null:v;
