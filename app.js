@@ -175,7 +175,7 @@ const G=()=>Math.max(1,+S.set.goal||30);
 function ring(){const GL=G();
  const P=S.courses.reduce((t,c)=>t+(+c.e||0),0),D=S.courses.filter(c=>c.s).reduce((t,c)=>t+(+c.e||0),0),C=2*Math.PI*70;
  const arc=(v,col)=>v>0?`<circle cx="90" cy="90" r="70" fill="none" stroke="${col}" stroke-width="22" stroke-linecap="round" class="arc" stroke-dasharray="${(Math.min(v/GL,1)*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 90 90)"/>`:'';
- $('#ring').innerHTML=`<circle cx="90" cy="90" r="70" fill="none" stroke="var(--soft)" stroke-width="22"/>${arc(P,'#ff4f9a')}${arc(D,'var(--green)')}<circle cx="90" cy="90" r="83" fill="none" stroke="var(--ink)" stroke-width="2.5"/><circle cx="90" cy="90" r="57" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+ $('#ring').innerHTML=`<circle cx="90" cy="90" r="70" fill="none" stroke="var(--soft)" stroke-width="22"/>${arc(P,'var(--pink)')}${arc(D,'var(--green)')}<circle class="rl" cx="90" cy="90" r="83" fill="none" stroke="var(--ink)" stroke-width="2.5"/><circle class="rl" cx="90" cy="90" r="57" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
  $('#ectsN').textContent=P;
  $('#ectsH').textContent=P<GL?`Mancano ${GL-P} ECTS`:P>GL?`${P-GL} ECTS in più`:`${GL} ECTS in piano`;$('#ectsGoal').textContent=`di ${GL} ECTS`;
  const g=S.courses.filter(c=>c.s&&+c.g>=5&&+c.g<=10),ge=g.reduce((t,c)=>t+(+c.e||0),0);
