@@ -11,6 +11,22 @@ const CHECK='<svg viewBox="-24 -24 48 48" aria-hidden="true">'+Array.from({lengt
 const ICOPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
 const ISTAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg>';
 const PH=[['prima','Prima di partire'],['valigia',"Valigia per l'inverno"],['arrivo','Appena arrivato'],['durante','Durante il semestre'],['rientro','Prima di tornare']];
+/* Guida dei primi giorni a Vilnius: passi in ordine, con le informazioni pratiche (verificate a dicembre 2026) */
+const FIRST=[
+ ['Giorno 1 · Arrivo',[
+  ['air',"Dall'aeroporto al centro","Bus 88 o 3G, circa 20 minuti; il 3G passa ogni pochi minuti. Il treno arriva alla stazione in 7 minuti, ma ne partono pochi al giorno. Taxi o Bolt: intorno ai 10–15 €. Di notte c'è l'88N."],
+  ['trafi',"Scarica Trafi (o m.Ticket)","Percorsi e orari dei mezzi in tempo reale. Dall'app compri anche i biglietti: dal conducente il singolo costa 1 €, solo in contanti e senza sconto."],
+  ['shop',"Prima spesa","Maxima, Iki, Rimi e Lidl sono i supermercati più diffusi. Registra la spesa in Labas per tenere d'occhio il budget del mese."],
+  ['home',"Alloggio","Fai foto alla stanza appena entri, segna i contatori e salva il padrone di casa nei Contatti."]]],
+ ['Giorno 2 · Università',[
+  ['ehu',"Ufficio internazionale EHU","Fatti firmare il certificato di arrivo e chiedi come funziona la registrazione del soggiorno oltre i 3 mesi."],
+  ['card',"Carta dei mezzi (JUDU / Vilniečio kortelė)","Si compra nei chioschi Narvesen e Lietuvos spauda, anche in aeroporto. Gli studenti hanno l'80% di sconto, ma chi viene da un'università dell'UE deve mostrare la tessera ISIC ai controlli."],
+  ['month',"Abbonamento di 30 giorni","Con lo sconto studenti costa pochi euro: conviene se prendi i mezzi tutti i giorni. Prezzi aggiornati su judu.lt."]]],
+ ['Giorno 3 · Sistemarsi',[
+  ['sim',"Internet sul telefono","Con la SIM italiana il roaming UE costa come a casa, ma per un semestre l'operatore può applicare limiti: una SIM prepagata lituana (Ežys, Pildyk o Labas) costa pochi euro nei chioschi."],
+  ['ct',"Contatti utili","Salva in Labas il buddy, l'ufficio internazionale e il coordinatore Erasmus."],
+  ['sos',"Numero di emergenza","In Lituania, come in tutta l'UE, è il 112."]]]
+];
 const DAYS=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì'];
 const ROLES=["Ufficio internazionale Bologna","Ufficio internazionale EHU","Coordinatore Erasmus","Buddy","Padrone di casa","Ambasciata d'Italia a Vilnius"];
 const PLACES=[['oldtown','Città vecchia','Il Senamiestis barocco, patrimonio UNESCO, tutto a piedi.'],['uzupis','Užupis',"Il quartiere degli artisti che si è proclamato repubblica; festa il 1° aprile."],['gediminas','Torre di Gediminas','Sulla collina sopra il centro, la vista migliore sulla città.'],['aurora',"Porta dell'Aurora","L'unica porta rimasta delle mura, con la cappella dell'icona."],['trakai','Trakai',"Gita in giornata al castello sull'isola."]];
@@ -51,6 +67,8 @@ function fill(o){
  ['att','attMax','stk','ev'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});
  o.set=Object.assign(SETD(),o.set&&typeof o.set==='object'?o.set:{});if(!Array.isArray(o.set.leads))o.set.leads=[3,1,0];
  o.tasks.forEach(t=>{if(t.due===undefined)t.due='';if(t.t==='Alloggio: residenza studentesca o stanza in affitto')t.t=HOUSE});
+ if(!o.first||typeof o.first!=='object'||Array.isArray(o.first))o.first={};
+ if(!o.isicAdded){if(!o.tasks.some(t=>/isic/i.test(t.t)))o.tasks.push(mkTask(['prima',"Tessera ISIC: serve per lo sconto dell'80% sui mezzi di Vilnius",'2027-01-20',0]));o.isicAdded=true}
  if(!o.bagAdded){if(!o.tasks.some(t=>t.ph==='valigia'))o.tasks.push(...BAGT.map(mkTask));o.bagAdded=true}
  return o;
 }
@@ -129,9 +147,12 @@ function upcoming(){
 function bagView(){const e=$('#bagv');if(!e)return;const lim=+S.bag.lim||0,kg=+S.bag.kg||0;
  if(!kg||!lim){e.textContent='Pesala e scopri quanto spazio ti resta.';e.className='bagv';return}
  const d=Math.round((lim-kg)*10)/10;e.textContent=d>=0?`Ti restano ${d.toLocaleString('it-IT')} kg`:`Sei sopra di ${(-d).toLocaleString('it-IT')} kg`;e.className='bagv '+(d>=0?'pos':'neg')}
+function firstGuide(){const all=FIRST.flatMap(d=>d[1]),n=all.filter(x=>S.first[x[0]]).length;
+ return `<details class="fguide"${n<all.length?' open':''}><summary><span><b>Guida dei primi giorni</b><small>${n===all.length?'Fatto tutto: benvenuto a Vilnius!':`${n} di ${all.length} passi fatti`}</small></span><span class="cnt">${n}/${all.length}</span></summary>`+
+  FIRST.map(([day,steps])=>`<div class="fday"><h4>${esc(day)}</h4>${steps.map(([id,t,how])=>{const on=!!S.first[id];return `<div class="task row fstep${on?' done':''}"><button class="tick" type="button" data-fg="${id}" aria-pressed="${on}" aria-label="Fatto: ${esc(t)}"><span>${on?CHECK:''}</span></button><div><span class="tt">${esc(t)}</span><small class="fhow">${esc(how)}</small></div><span></span></div>`}).join('')}</div>`).join('')+'</details>'}
 function tasks(){
  $('#phases').innerHTML='<section class="card hi"><h3>Prossime scadenze</h3><div id="upcoming"></div></section>'+PH.map(([k,lab])=>{const L=S.tasks.filter(x=>x.ph===k),d=L.filter(x=>x.done).length;
-  const full=L.length>0&&d===L.length;return (full?`<details class="card phdone"><summary><span class="okb">✓</span><span><b>${lab}</b><small>Completata: ${d} di ${L.length}. Tocca per rivederla</small></span></summary>`:'<section class="card">')+`<div class="ph-h"><h3>${lab}</h3><span class="cnt">${d}/${L.length}</span></div><div class="mini"><i style="width:${L.length?d/L.length*100:0}%"></i></div>${L.map(x=>{const n=x.due?ddiff(x.due):null,c=!x.due?'none':x.done?'':n<0?'late':n<=7?'soon':'';return `<div class="task row${x.done?' done':''}"><button class="tick" type="button" data-tog="${x.id}" aria-pressed="${x.done}" aria-label="Fatto: ${esc(x.t)}"><span>${x.done?CHECK:''}</span></button><div><span class="tt">${esc(x.t)}</span>${x.due?`<label class="due ${c}"><input type="date" id="due-${x.id}" value="${esc(x.due)}" data-due="${x.id}" aria-label="Scadenza"></label>`:x.done?'':`<button class="addd" type="button" data-adddue="${x.id}">+ data</button>`}</div><button class="x" type="button" data-del="${x.id}" aria-label="Elimina">×</button></div>`}).join('')}${L.length?'':'<p class="sub">Nessuna voce per ora.</p>'}${k==='valigia'?`<div class="bag"><label for="bag-l">Limite kg<input id="bag-l" type="number" min="0" step="0.5" inputmode="decimal" value="${esc(S.bag.lim)}" data-bag="lim"></label><label for="bag-k">Peso attuale kg<input id="bag-k" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(S.bag.kg)}" data-bag="kg"></label><span class="bagv" id="bagv"></span></div><p class="sub">Il limite cambia da compagnia a compagnia: controlla il tuo biglietto.</p>`:''}<form class="addrow" data-ph="${k}"><input id="add-${k}" placeholder="Aggiungi voce" aria-label="Nuova voce: ${lab}"><button class="btn">Aggiungi</button></form>`+(full?'</details>':'</section>')}).join('');
+  const full=L.length>0&&d===L.length;return (full?`<details class="card phdone"><summary><span class="okb">✓</span><span><b>${lab}</b><small>Completata: ${d} di ${L.length}. Tocca per rivederla</small></span></summary>`:'<section class="card">')+`<div class="ph-h"><h3>${lab}</h3><span class="cnt">${d}/${L.length}</span></div><div class="mini"><i style="width:${L.length?d/L.length*100:0}%"></i></div>${L.map(x=>{const n=x.due?ddiff(x.due):null,c=!x.due?'none':x.done?'':n<0?'late':n<=7?'soon':'';return `<div class="task row${x.done?' done':''}"><button class="tick" type="button" data-tog="${x.id}" aria-pressed="${x.done}" aria-label="Fatto: ${esc(x.t)}"><span>${x.done?CHECK:''}</span></button><div><span class="tt">${esc(x.t)}</span>${x.due?`<label class="due ${c}"><input type="date" id="due-${x.id}" value="${esc(x.due)}" data-due="${x.id}" aria-label="Scadenza"></label>`:x.done?'':`<button class="addd" type="button" data-adddue="${x.id}">+ data</button>`}</div><button class="x" type="button" data-del="${x.id}" aria-label="Elimina">×</button></div>`}).join('')}${L.length?'':'<p class="sub">Nessuna voce per ora.</p>'}${k==='valigia'?`<div class="bag"><label for="bag-l">Limite kg<input id="bag-l" type="number" min="0" step="0.5" inputmode="decimal" value="${esc(S.bag.lim)}" data-bag="lim"></label><label for="bag-k">Peso attuale kg<input id="bag-k" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(S.bag.kg)}" data-bag="kg"></label><span class="bagv" id="bagv"></span></div><p class="sub">Il limite cambia da compagnia a compagnia: controlla il tuo biglietto.</p>`:''}${k==='arrivo'?firstGuide():''}<form class="addrow" data-ph="${k}"><input id="add-${k}" placeholder="Aggiungi voce" aria-label="Nuova voce: ${lab}"><button class="btn">Aggiungi</button></form>`+(full?'</details>':'</section>')}).join('');
  upcoming();bagView();
 }
 function contacts(){
@@ -277,7 +298,8 @@ function dataToBlob(d){const [h,b]=d.split(',');const bin=atob(b),u=new Uint8Arr
 async function storeImage(file,max){return{f:await addFile(await shrink(file,max,.8))}}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.tog){const t=S.tasks.find(x=>x.id===d.tog);if(t){t.done=!t.done;const r=b.getBoundingClientRect();commit(tasks);if(t.done){burst(r.left+r.width/2,r.top+r.height/2,8);sfx('tick');const nb=document.querySelector(`[data-tog="${t.id}"]`);if(nb)anim(nb.closest('.task'),'just',600);const L=S.tasks.filter(x=>x.ph===t.ph);if(L.every(x=>x.done)){setTimeout(()=>{burst(innerWidth/2,innerHeight/2,26);sfx('fanfare')},250);toast('Sezione completata!')}}}}
+ if(d.fg){S.first[d.fg]=!S.first[d.fg];const on=S.first[d.fg],r=b.getBoundingClientRect();commit(tasks);if(on){burst(r.left+r.width/2,r.top+r.height/2,8);sfx('tick')}}
+ else if(d.tog){const t=S.tasks.find(x=>x.id===d.tog);if(t){t.done=!t.done;const r=b.getBoundingClientRect();commit(tasks);if(t.done){burst(r.left+r.width/2,r.top+r.height/2,8);sfx('tick');const nb=document.querySelector(`[data-tog="${t.id}"]`);if(nb)anim(nb.closest('.task'),'just',600);const L=S.tasks.filter(x=>x.ph===t.ph);if(L.every(x=>x.done)){setTimeout(()=>{burst(innerWidth/2,innerHeight/2,26);sfx('fanfare')},250);toast('Sezione completata!')}}}}
  else if(d.del)snapDel(()=>{S.tasks=S.tasks.filter(x=>x.id!==d.del);commit(tasks)});
  else if(d.bdel)snapDel(()=>{S.inc=S.inc.filter(x=>x.id!==d.bdel);S.exp=S.exp.filter(x=>x.id!==d.bdel);commit(budget)});
  else if(d.ldel){const x=S.log.find(y=>y.id===d.ldel);snapDel(()=>{S.log=S.log.filter(y=>y.id!==d.ldel);commit(logView)},x&&x.f)}
