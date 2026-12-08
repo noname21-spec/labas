@@ -146,6 +146,14 @@ textarea{width:100%;min-height:96px;resize:vertical}
 .stackbar{display:flex;height:34px;border:2.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--soft)}
 .stackbar i{display:block;height:100%}
 .ie{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}
+.msep{border-top:2.5px dashed var(--edge);margin-top:18px;padding-top:2px}
+#v-soldi .big.sm{font-size:clamp(34px,7vw,54px)}
+.stackbar.sm{height:16px;margin-top:10px}
+.ie .neg,.endt .neg{color:var(--red,#d6455d)}
+.endt{font-weight:800;margin:12px 0 4px}
+.dot.mv{position:relative;padding:0;background:var(--card);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.dot.mv::after{content:"";position:absolute;inset:-14px}
+.dot.mv svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .brow{display:grid;grid-template-columns:16px minmax(0,1fr) 116px 44px;gap:10px;align-items:center;padding:4px 0}
 .dot{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);flex:none}
 .money{position:relative;display:block}
@@ -1699,11 +1707,19 @@ nav svg{width:22px;height:22px}
       <div class="card hi">
         <div class="big" id="bal"></div>
         <p class="bt" id="balTxt"></p>
-        <div class="stackbar" id="bar" role="img" aria-label="Ripartizione delle uscite previste"></div>
-        <div class="ie" id="ie"></div>
-        <p class="lbl">Entrate al mese</p>
-        <div id="incRows"></div>
-        <form class="addrow" data-add="inc"><input id="ai-n" placeholder="Nuova entrata" aria-label="Nome entrata"><input id="ai-v" class="n" type="number" min="0" inputmode="decimal" placeholder="€" aria-label="Importo"><button class="btn">Aggiungi</button></form>
+        <div id="inc0Rows"></div>
+        <form class="addrow" data-add="inc0"><input id="a0-n" placeholder="Es. Risparmi" aria-label="Nome della voce alla partenza"><input id="a0-v" class="n" type="number" min="0" inputmode="decimal" placeholder="€" aria-label="Importo"><button class="btn">Aggiungi</button></form>
+        <div class="msep">
+          <p class="lbl">Entrate al mese</p>
+          <div class="big sm" id="bal2"></div>
+          <p class="bt">entrano ogni mese</p>
+          <div id="incRows"></div>
+          <form class="addrow" data-add="inc"><input id="ai-n" placeholder="Nuova entrata" aria-label="Nome entrata"><input id="ai-v" class="n" type="number" min="0" inputmode="decimal" placeholder="€" aria-label="Importo"><button class="btn">Aggiungi</button></form>
+          <div class="ie" id="ie"></div>
+          <div class="stackbar sm" id="bar" role="img" aria-label="Ripartizione delle uscite previste"></div>
+          <p class="endt" id="endTxt"></p>
+          <p class="sub">La freccia accanto a una voce la sposta tra partenza e mese.</p>
+        </div>
       </div>
       <div class="card">
         <h3>Uscite previste al mese</h3>

@@ -6,6 +6,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=s=>document.querySelector(s);
 const eur=n=>{const v=Math.round((+n||0)*100)/100;return v.toLocaleString('it-IT',{minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2})+' €'};
 const sum=a=>a.reduce((t,x)=>t+(+x.v||0),0);
+const inc0=()=>S.inc.filter(x=>x.p),incM=()=>S.inc.filter(x=>!x.p);
 const COLS=['#ff4f9a','#ff7a1a','#ffc21a','#46d394','#3fb6e8','#ffa8cf'];
 const CHECK='<svg viewBox="-24 -24 48 48" aria-hidden="true">'+Array.from({length:10},(_,k)=>`<ellipse cx="0" cy="-12.5" rx="5" ry="10" style="fill:var(${k%2?'--orange':'--pink'})" stroke="#22140a" stroke-width="2" transform="rotate(${k*36})"/>`).join('')+'<circle r="8.5" style="fill:var(--yel)" stroke="#22140a" stroke-width="2"/><path d="M-4 0.5l2.8 2.8 5-5.6" fill="none" stroke="#22140a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ICOPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
@@ -39,7 +40,7 @@ const ENG=[
 ];
 const HOUSE='Miniappartamento: contratto, caparra e consegna delle chiavi';
 const BAGT=[['valigia','Giaccone imbottito per temperature sotto zero','',0],['valigia','Berretto, sciarpa e guanti','',0],['valigia','Scarponcini impermeabili con suola antiscivolo','',0],['valigia','Intimo termico e calze di lana','',0],['valigia','Adattatore per prese tipo F (le spine italiane grandi non entrano)','',0],['valigia','Crema idratante e burrocacao','',0],['valigia','Documenti e Learning Agreement nel bagaglio a mano','',0],['valigia','Pesare la valigia prima di partire','2027-01-31',0]];
-const VER='2.15.0';
+const VER='2.16.0';
 const SETD=()=>({name:'Matteo',uni:'European Humanities University',goal:30,theme:'auto',text:'n',motion:true,intro:true,start:'oggi',leads:[3,1,0],en:true,lt:true,onb:false,pin:null,push:false,cal:null,style:'flower',sound:true,bday:''});
 const mkTask=([ph,t,due,d])=>({id:uid(),ph,t,due,done:!!d});
 const DEF=()=>{
@@ -51,7 +52,7 @@ const DEF=()=>{
  ['arrivo',"Certificato di arrivo firmato dall'ufficio internazionale",'2027-02-05',0],['arrivo',"Registrazione del soggiorno oltre 3 mesi: chiedere all'ufficio internazionale",'',0],['arrivo','Biglietto o carta trasporti con sconto studenti','2027-02-03',0],['arrivo','SIM lituana o roaming UE','',0],
  ['durante','Modifiche al Learning Agreement, se cambiano i corsi','2027-03-01',0],['durante','Iscrizione agli esami','',0],
  ['rientro','Transcript of Records richiesto','2027-07-15',0],['rientro','Certificato di fine periodo firmato','2027-07-30',0],['rientro','Relazione finale online','2027-08-31',0]].map(mkTask),
- inc:[['Borsa Erasmus',350],['Risparmi e altre entrate',320]].map(([n,v])=>({id:uid(),n,v})),
+ inc:[['Risparmi',1500,1],['Borsa Erasmus',350,0]].map(([n,v,p])=>({id:uid(),n,v,p})),
  exp,
  rec,
  log:[[0,'2027-02-01','Affitto',320,0],[1,'2027-02-03','Spesa da Maxima',38.5],[2,'2027-02-01','Abbonamento trasporti',15,1],[4,'2027-02-07','Cena con il gruppo Erasmus',22],[1,'2027-02-09','Spesa da Iki',41.2],[3,'2027-02-05','SIM',10,2],[4,'2027-02-14','Gita a Trakai',18]].map(([c,d,n,v,ri])=>Object.assign({id:uid(),c:exp[c].id,d,n,v},ri!==undefined?{rid:rec[ri].id}:{})),
@@ -69,6 +70,8 @@ function fill(o){
  o.tasks.forEach(t=>{if(t.due===undefined)t.due='';if(t.t==='Alloggio: residenza studentesca o stanza in affitto')t.t=HOUSE});
  if(!o.first||typeof o.first!=='object'||Array.isArray(o.first))o.first={};
  if(!o.isicAdded){if(!o.tasks.some(t=>/isic/i.test(t.t)))o.tasks.push(mkTask(['prima',"Tessera ISIC: serve per lo sconto dell'80% sui mezzi di Vilnius",'2027-01-20',0]));o.isicAdded=true}
+ /* soldi alla partenza: risparmi e somme una tantum vanno sopra, le entrate di ogni mese sotto */
+ if(!o.incSplit){o.inc.forEach(x=>{if(x.p===undefined)x.p=/^risparmi$/i.test(String(x.n||'').trim())||(+x.v||0)>=1000?1:0});o.incSplit=true}
  if(!o.bagAdded){if(!o.tasks.some(t=>t.ph==='valigia'))o.tasks.push(...BAGT.map(mkTask));o.bagAdded=true}
  return o;
 }
@@ -136,7 +139,7 @@ function hero(){
  else if(z.st==='during'){big=z.k;lab=`giorno, su ${z.tot}`;line=`Giorno ${z.k} di ${z.tot} a Vilnius`;$('#lead').textContent=`Sei a Vilnius! Rientro previsto il ${fmt(S.ret)||'…'}.`}
  else if(z.st==='after'){big=z.tot;lab='giorni a Vilnius';line='Erasmus concluso';$('#lead').textContent='Il tuo Erasmus a Vilnius è concluso: diario e numeri restano qui.'}
  $('#cd').textContent=big;$('#cdl').textContent=lab;$('#cline').textContent=line;$('#daisy').setAttribute('aria-label',line||lab);
- const done=S.tasks.filter(x=>x.done).length,bal=sum(S.inc)-sum(S.exp),ects=S.courses.reduce((t,c)=>t+(+c.e||0),0);
+ const done=S.tasks.filter(x=>x.done).length,bal=sum(incM())-sum(S.exp),ects=S.courses.reduce((t,c)=>t+(+c.e||0),0);
  $('#chips').innerHTML=`<a class="chip" href="#oggi">Checklist ${done}/${S.tasks.length}</a><a class="chip" href="#soldi">${bal>=0?'+':'−'}${eur(Math.round(Math.abs(bal)))} al mese</a><a class="chip" href="#studio">${ects}/${G()} ECTS</a>`;
  nums();petalProg();if($('#tNext'))todayCard();if(typeof heroDeco==='function'){heroDeco();const h=$('#hero');if(h)$('#hdeco').style.setProperty('--hh',h.clientHeight+'px')}
 }
@@ -168,15 +171,18 @@ function docs(){
  hydrate($('#docs'));
 }
 function budgetSum(){
- const I=sum(S.inc),E=sum(S.exp),B=I-E,b=$('#bal');
- b.textContent=(B>=0?'+':'−')+eur(Math.round(Math.abs(B)));b.className='big '+(B>=0?'pos':'neg');
- $('#balTxt').textContent=B>=0?`ti restano ogni mese, ${eur(Math.round(B*6))} in sei mesi`:`ti mancano ogni mese, ${eur(Math.round(-B*6))} in sei mesi`;
- $('#ie').innerHTML=`<span>Entrate <b>${eur(I)}</b></span><span>Uscite <b>${eur(E)}</b></span>`;
- $('#bar').innerHTML=S.exp.map((x,i)=>+x.v>0?`<i style="flex:${+x.v};background:${COLS[i%COLS.length]}"></i>`:'').join('');
+ const P=sum(inc0()),I=sum(incM()),E=sum(S.exp),B=I-E,M=stayMonths().length,end=P+B*M;
+ const b=$('#bal');b.textContent=eur(Math.round(P));b.className='big pos';
+ $('#balTxt').textContent=P?'alla partenza, tra risparmi e borse':'alla partenza: aggiungi risparmi e borse qui sotto';
+ const b2=$('#bal2');b2.textContent=eur(Math.round(I));b2.className='big sm pos';
+ $('#ie').innerHTML=`<span>Uscite previste <b>${eur(E)}</b></span><span>Saldo al mese <b class="${B>=0?'pos':'neg'}">${B>=0?'+':'−'}${eur(Math.round(Math.abs(B)))}</b></span>`;
+ $('#bar').innerHTML=S.exp.map((x,i)=>+x.v>0?`<i style="flex:${+x.v};background:${COLS[i%COLS.length]}"></i>`:'').join('');$('#bar').hidden=!(E>0);
+ $('#endTxt').innerHTML=end>=0?`A fine Erasmus, dopo ${M} ${M===1?'mese':'mesi'}, ti restano <b>${eur(Math.round(end))}</b>`:`A fine Erasmus, dopo ${M} ${M===1?'mese':'mesi'}, ti mancano <b class="neg">${eur(Math.round(-end))}</b>`;
 }
-const brow=(x,c)=>`<div class="brow"><span class="dot" style="background:${c}"></span><span>${esc(x.n)}</span><label class="money"><input id="m-${x.id}" type="number" min="0" step="5" inputmode="decimal" value="${+x.v||0}" data-money="${x.id}" aria-label="${esc(x.n)}"></label><button class="x" type="button" data-bdel="${x.id}" aria-label="Elimina ${esc(x.n)}">×</button></div>`;
+const brow=(x,c)=>`<div class="brow">${c?`<span class="dot" style="background:${c}"></span>`:`<button class="dot mv" type="button" data-mv="${x.id}" aria-label="Sposta ${esc(x.n)} ${x.p?'tra le entrate al mese':'tra i soldi alla partenza'}" title="${x.p?'Sposta tra le entrate al mese':'Sposta tra i soldi alla partenza'}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="${x.p?'M6 2.5v7M3 6.5l3 3 3-3':'M6 9.5v-7M3 5.5l3-3 3 3'}"/></svg></button>`}<span>${esc(x.n)}</span><label class="money"><input id="m-${x.id}" type="number" min="0" step="5" inputmode="decimal" value="${+x.v||0}" data-money="${x.id}" aria-label="${esc(x.n)}"></label><button class="x" type="button" data-bdel="${x.id}" aria-label="Elimina ${esc(x.n)}">×</button></div>`;
 function budget(){
- $('#incRows').innerHTML=S.inc.map(x=>brow(x,'var(--card)')).join('')||'<p class="sub">Nessuna entrata.</p>';
+ $('#inc0Rows').innerHTML=inc0().map(x=>brow(x)).join('')||'<p class="sub">Ancora niente: risparmi, anticipo della borsa…</p>';
+ $('#incRows').innerHTML=incM().map(x=>brow(x)).join('')||'<p class="sub">Nessuna entrata mensile.</p>';
  $('#expRows').innerHTML=S.exp.map((x,i)=>brow(x,COLS[i%COLS.length])).join('')||'<p class="sub">Nessuna categoria.</p>';
  $('#l-c').innerHTML=S.exp.map(x=>`<option value="${x.id}">${esc(x.n)}</option>`).join('');
  budgetSum();logView();
@@ -266,7 +272,7 @@ const VIEWS=['oggi','soldi','studio','inglese','vilnius','impostazioni'];let cur
 function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:(VIEWS.includes(S.set.start)?S.set.start:'oggi');
  VIEWS.forEach(x=>{$('#v-'+x).classList.toggle('on',x===v);const n=document.getElementById('n-'+x);if(n)n.classList.toggle('on',x===v)});$('#gear').classList.toggle('on',v==='impostazioni');document.body.dataset.view=v;
  if(v!==curV){const prevV=curV;curV=v;const vw0=$('#v-'+v);vw0.classList.remove('sl','sr');if(swDir){void vw0.offsetWidth;vw0.classList.add(swDir>0?'sl':'sr');setTimeout(()=>vw0.classList.remove('sl','sr'),300);swDir=0}setTimeout(themeMeta,0);
- if(v==='soldi'){const B=sum(S.inc)-sum(S.exp);countTo($('#bal'),B,x=>(x>=0?'+':'−')+eur(Math.round(Math.abs(x))))}
+ if(v==='soldi'){countTo($('#bal'),sum(inc0()),x=>eur(Math.round(x)));countTo($('#bal2'),sum(incM()),x=>eur(Math.round(x)))}
  if(v==='studio'){const P=S.courses.reduce((t,c)=>t+(+c.e||0),0);countTo($('#ectsN'),P,x=>String(Math.round(x)))}
  if(v==='vilnius')setTimeout(()=>document.querySelectorAll('#nums b[data-n]').forEach(b=>{const n=+b.dataset.n;countTo(b,n,x=>b.dataset.f==='eur'?eur(Math.round(x)):String(Math.round(x)),600)}),0);const vw=$('#v-'+v);vw.classList.add('enter');setTimeout(()=>vw.classList.remove('enter'),700);let i=0;const vh=innerHeight;$('#v-'+v).querySelectorAll('.card,.day,.wk article,.pc,.num').forEach(el=>{const on=el.getBoundingClientRect().top<vh;el.classList.toggle('nofx',!on);el.style.setProperty('--i',on?Math.min(i++,6):0)});if(v==='studio'){const rg=$('#ring');rg.classList.add('anim');setTimeout(()=>rg.classList.remove('anim'),1100)}if(v==='impostazioni')storageInfo();if(v==='vilnius'){setTimeout(initMap,80);commuteView()}if(v==='studio'){lessonTravel();attView();tmCourses();tmRender()}if(v==='vilnius')festView();if(v==='oggi'){weather();todayCard()}}
  $('#hero').classList.toggle('compact',v!=='oggi');
@@ -301,6 +307,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.fg){S.first[d.fg]=!S.first[d.fg];const on=S.first[d.fg],r=b.getBoundingClientRect();commit(tasks);if(on){burst(r.left+r.width/2,r.top+r.height/2,8);sfx('tick')}}
  else if(d.tog){const t=S.tasks.find(x=>x.id===d.tog);if(t){t.done=!t.done;const r=b.getBoundingClientRect();commit(tasks);if(t.done){burst(r.left+r.width/2,r.top+r.height/2,8);sfx('tick');const nb=document.querySelector(`[data-tog="${t.id}"]`);if(nb)anim(nb.closest('.task'),'just',600);const L=S.tasks.filter(x=>x.ph===t.ph);if(L.every(x=>x.done)){setTimeout(()=>{burst(innerWidth/2,innerHeight/2,26);sfx('fanfare')},250);toast('Sezione completata!')}}}}
  else if(d.del)snapDel(()=>{S.tasks=S.tasks.filter(x=>x.id!==d.del);commit(tasks)});
+ else if(d.mv){const x=S.inc.find(x=>x.id===d.mv);if(x){x.p=x.p?0:1;commit(budget);const nb=$(`[data-mv="${x.id}"]`);if(nb)anim(nb.closest('.brow'),'just',600);toast(x.p?`${x.n}: ora tra i soldi alla partenza`:`${x.n}: ora tra le entrate al mese`,()=>{x.p=x.p?0:1;commit(budget)})}}
  else if(d.bdel)snapDel(()=>{S.inc=S.inc.filter(x=>x.id!==d.bdel);S.exp=S.exp.filter(x=>x.id!==d.bdel);commit(budget)});
  else if(d.ldel){const x=S.log.find(y=>y.id===d.ldel);snapDel(()=>{S.log=S.log.filter(y=>y.id!==d.ldel);commit(logView)},x&&x.f)}
  else if(d.cst){const c=S.courses.find(x=>x.id===d.cst);if(c){c.s=!c.s;commit(courses)}}
@@ -330,7 +337,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 });
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
  if(f.dataset.ph){const i=f.querySelector('input'),v=i.value.trim();if(!v)return;const k=f.dataset.ph;S.tasks.push({id:uid(),ph:k,t:v,due:'',done:false});commit(tasks);$('#add-'+k).focus()}
- else if(f.dataset.add){const [n,a]=f.querySelectorAll('input'),k=f.dataset.add;if(!n.value.trim())return;S[k].push({id:uid(),n:n.value.trim(),v:Math.max(0,+a.value||0)});commit(budget);$(k==='inc'?'#ai-n':'#ae-n').focus()}
+ else if(f.dataset.add){const [n,a]=f.querySelectorAll('input'),k=f.dataset.add;if(!n.value.trim())return;const it={id:uid(),n:n.value.trim(),v:Math.max(0,+a.value||0)};if(k!=='exp')it.p=k==='inc0'?1:0;S[k==='exp'?'exp':'inc'].push(it);commit(budget);$(k==='inc0'?'#a0-n':k==='inc'?'#ai-n':'#ae-n').focus()}
  else if(f.id==='lform'){const v=+$('#l-v').value,d=$('#l-d').value;if(!(v>0)||!d){toast('Inserisci data e importo');return}S.log.push({id:uid(),c:$('#l-c').value,d,n:$('#l-n').value.trim()||'Spesa',v});mon=d.slice(0,7);$('#l-n').value='';$('#l-v').value='';commit(logView);toast('Spesa registrata')}
  else if(f.id==='cform'){const n=$('#ac-n').value.trim();if(!n)return;S.courses.push({id:uid(),n,e:Math.max(0,+$('#ac-e').value||0),s:false,g:''});commit(courses);$('#ac-n').value='';$('#ac-e').value='';$('#ac-n').focus()}
  else if(f.id==='sform'){const sv=$('#s-c').value,c=(sv==='__new'?$('#s-x').value:sv).trim(),a=$('#s-a').value,b=$('#s-b').value;if(!c||!a){toast('Inserisci corso e orario');return}S.sched.push({id:uid(),d:+$('#s-d').value,a,b,c,r:$('#s-r').value.trim()});$('#s-x').value='';$('#s-r').value='';commit(sched);toast('Lezione aggiunta')}
